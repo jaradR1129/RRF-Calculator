@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESRD Post-Parathyroidectomy (PTX) Calcium &amp; Calcitriol Protocol</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Smooth tab transitions */
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Print-friendly styles */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-break-inside-avoid {
+                break-inside: avoid;
+            }
+            .shadow-sm, .shadow, .shadow-md {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- Top Clinical Disclaimer Banner -->
+    <div class="bg-slate-900 text-slate-100 text-xs sm:text-sm py-2.5 px-4 border-b border-teal-700/50">
+        <div class="max-w-7xl mx-auto flex items-start sm:items-center gap-2.5">
+            <svg class="w-4 h-4 text-teal-400 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <p class="leading-snug">
+                <strong class="font-semibold text-teal-300">Clinical Decision Support Prototype</strong> — Adapted from NKF/ESES/KDIGO guidance. Thresholds and tablet steps are a practical protocol design; verify all orders against institutional policy and clinical judgment.
+            </p>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-tight">
+                            ESRD Post-Parathyroidectomy (PTX) Protocol
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                            Calcium &amp; Calcitriol Titration &bull; Target iCa: 1.15&ndash;1.36 mmol/L
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons (Print) -->
+                <div class="flex items-center gap-2 no-print">
+                    <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        Print Protocol
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex space-x-1 sm:space-x-2 -mb-px overflow-x-auto no-print" aria-label="Protocol Sections">
+                <button type="button" data-tab="tab-calculator" class="tab-btn active whitespace-nowrap py-3 px-4 border-b-2 border-teal-700 text-teal-800 font-semibold text-sm transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    1. iCa Titration &amp; Dosing Calculator
+                </button>
+                <button type="button" data-tab="tab-pathway" class="tab-btn whitespace-nowrap py-3 px-4 border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300 font-medium text-sm transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    2. HBS Risk &amp; 4-Phase Pathway
+                </button>
+                <button type="button" data-tab="tab-safety" class="tab-btn whitespace-nowrap py-3 px-4 border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300 font-medium text-sm transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    3. Safety Guardrails &amp; References
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: iCa TITRATION & DOSING CALCULATOR                              -->
+        <!-- ===================================================================== -->
+        <section id="tab-calculator" class="tab-panel active">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- LEFT COLUMN: Patient & Regimen Inputs (5 cols on lg) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+                            <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Patient &amp; Regimen Inputs</h2>
+                            <button type="button" id="btn-reset" class="text-xs font-medium text-teal-700 hover:text-teal-900 transition-colors no-print">Reset Defaults</button>
+                        </div>
+
+                        <div class="p-5 space-y-5">
+                            <!-- Ionized Calcium & Symptomatic Checkbox -->
+                            <div class="space-y-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="input-ica" class="block text-xs font-semibold text-slate-700 mb-1">
+                                            Ionized Calcium (iCa)
+                                        </label>
+                                        <div class="relative">
+                                            <input type="number" id="input-ica" value="1.05" step="0.01" min="0.40" max="2.50"
+                                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition-all pr-16">
+                                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">mmol/L</span>
+                                        </div>
+                                        <p class="text-[11px] text-slate-500 mt-1">Target: 1.15&ndash;1.36 mmol/L</p>
+                                    </div>
+                                    <div>
+                                        <label for="input-weight" class="block text-xs font-semibold text-slate-700 mb-1">
+                                            Patient Weight
+                                        </label>
+                                        <div class="relative">
+                                            <input type="number" id="input-weight" value="70" step="1" min="20" max="250"
+                                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition-all pr-10">
+                                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">kg</span>
+                                        </div>
+                                        <p class="text-[11px] text-slate-500 mt-1">For IV Ca gluconate rate</p>
+                                    </div>
+                                </div>
+
+                                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-red-50/70 border border-red-200/80 cursor-pointer hover:bg-red-50 transition-colors">
+                                    <input type="checkbox" id="input-symptomatic" class="mt-0.5 h-4 w-4 rounded border-red-300 text-red-600 focus:ring-red-500">
+                                    <span class="text-xs font-medium text-red-900 leading-snug">
+                                        Symptomatic hypocalcemia <span class="font-normal text-red-700">(tetany, seizure, QT prolongation, paresthesias)</span>
+                                    </span>
+                                </label>
+                            </div>
+
+                            <hr class="border-slate-100">
+
+                            <!-- Calcium Tablet Formulation -->
+                            <div>
+                                <label for="input-formulation" class="block text-xs font-semibold text-slate-700 mb-1">
+                                    Calcium Tablet Formulation
+                                </label>
+                                <select id="input-formulation" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition-all">
+                                    <option value="240" data-name="Calcium Carbonate 600 mg (240 mg elemental Ca/tab)" data-type="carbonate" selected>
+                                        Calcium Carbonate 600 mg (240 mg elemental Ca / tab)
+                                    </option>
+                                    <option value="600" data-name="Calcium Carbonate 1,500 mg (600 mg elemental Ca/tab)" data-type="carbonate">
+                                        Calcium Carbonate 1,500 mg (600 mg elemental Ca / tab)
+                                    </option>
+                                    <option value="169" data-name="Calcium Acetate 667 mg (169 mg elemental Ca/tab)" data-type="acetate">
+                                        Calcium Acetate 667 mg (169 mg elemental Ca / tab — PPI alternative)
+                                    </option>
+                                </select>
+                            </div>
+
+                            <!-- Current Oral Regimen -->
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">Current Oral Regimen</h3>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div>
+                                        <label for="input-tabs-per-dose" class="block text-[11px] font-semibold text-slate-700 mb-1">Tabs / Dose</label>
+                                        <input type="number" id="input-tabs-per-dose" value="4" step="0.5" min="0" max="20"
+                                            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="input-doses-per-day" class="block text-[11px] font-semibold text-slate-700 mb-1">Doses / Day</label>
+                                        <input type="number" id="input-doses-per-day" value="3" step="1" min="1" max="6"
+                                            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="input-calcitriol" class="block text-[11px] font-semibold text-slate-700 mb-1">Calcitriol (mcg/d)</label>
+                                        <input type="number" id="input-calcitriol" value="2.0" step="0.25" min="0" max="6"
+                                            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="border-slate-100">
+
+                            <!-- Labs & Clinical Context -->
+                            <div class="space-y-3.5">
+                                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Labs &amp; Clinical Context</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="input-phos" class="block text-xs font-semibold text-slate-700 mb-1">Serum Phosphate</label>
+                                        <div class="relative">
+                                            <input type="number" id="input-phos" value="4.2" step="0.1" min="0.5" max="15"
+                                                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none pr-14">
+                                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-slate-400">mg/dL</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="input-total-ca" class="block text-xs font-semibold text-slate-700 mb-1">
+                                            Total Calcium <span class="font-normal text-slate-400">(opt.)</span>
+                                        </label>
+                                        <div class="relative">
+                                            <input type="number" id="input-total-ca" value="" placeholder="For Ca×P" step="0.1" min="4" max="16"
+                                                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none pr-14">
+                                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-slate-400">mg/dL</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="input-phase" class="block text-xs font-semibold text-slate-700 mb-1">Care Phase / Setting</label>
+                                    <select id="input-phase" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none">
+                                        <option value="postop_0_72">Post-op 0&ndash;72 h (Inpatient)</option>
+                                        <option value="inpatient_gt72">Inpatient &gt;72 h (Until Stable)</option>
+                                        <option value="outpatient_2wks">Outpatient Hemodialysis (First 2 wks)</option>
+                                        <option value="outpatient_maint">Outpatient HD (Weekly/Monthly)</option>
+                                    </select>
+                                </div>
+
+                                <div class="space-y-2 pt-1">
+                                    <label class="flex items-center gap-2.5 cursor-pointer">
+                                        <input type="checkbox" id="input-ppi" class="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+                                        <span class="text-xs font-medium text-slate-700">Patient is on a Proton Pump Inhibitor (PPI)</span>
+                                    </label>
+                                    <label class="flex items-center gap-2.5 cursor-pointer">
+                                        <input type="checkbox" id="input-stable-taper" class="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+                                        <span class="text-xs font-medium text-slate-700">Stable in target range for &ge; 1 week &amp; ALP falling</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Live Protocol Recommendations (7 cols on lg) -->
+                <div class="lg:col-span-7 space-y-5">
+
+                    <!-- Dynamic Color-Coded Status Banner -->
+                    <div id="status-banner" class="rounded-2xl border p-5 shadow-sm transition-all print-break-inside-avoid">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Summary Metrics Row -->
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 print-break-inside-avoid">
+                        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">New Elemental Ca</p>
+                            <p id="metric-elemental" class="text-lg font-bold text-slate-900 mt-1">--</p>
+                            <p class="text-[11px] text-slate-400">grams / day</p>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">New Tablet Count</p>
+                            <p id="metric-tablets" class="text-lg font-bold text-slate-900 mt-1">--</p>
+                            <p id="metric-tablets-sub" class="text-[11px] text-slate-400">tabs / day</p>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">New Calcitriol</p>
+                            <p id="metric-calcitriol" class="text-lg font-bold text-slate-900 mt-1">--</p>
+                            <p class="text-[11px] text-slate-400">mcg / day</p>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Dialysate Bath</p>
+                            <p id="metric-dialysate" class="text-lg font-bold text-teal-700 mt-1">--</p>
+                            <p class="text-[11px] text-slate-400">mEq/L Ca</p>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm col-span-2 sm:col-span-1">
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Next iCa Check</p>
+                            <p id="metric-recheck" class="text-sm font-bold text-slate-900 mt-1.5 leading-tight">--</p>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Action Plan Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-break-inside-avoid">
+                        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
+                            <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Protocol Action Plan</h3>
+                            <span id="badge-caxp" class="hidden text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700"></span>
+                        </div>
+                        <div id="action-details" class="p-5 space-y-4 text-sm text-slate-700">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Administration & Safety Alerts Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-break-inside-avoid">
+                        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200">
+                            <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Administration &amp; Safety Alerts</h3>
+                        </div>
+                        <div id="alerts-container" class="p-5 space-y-3">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Copy Clinical Note Summary Button -->
+                    <div class="flex items-center justify-between bg-slate-100 rounded-xl p-4 border border-slate-200 no-print">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-800">EHR Clinical Documentation</p>
+                            <p class="text-[11px] text-slate-500">Copy structured inputs and protocol recommendations to clipboard.</p>
+                        </div>
+                        <button type="button" id="btn-copy-note" class="inline-flex items-center gap-2 px-4 py-2.5 bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold rounded-xl shadow-sm transition-all active:scale-95">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                            </svg>
+                            <span id="copy-btn-text">Copy Clinical Note Summary</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: HBS RISK & 4-PHASE PATHWAY                                     -->
+        <!-- ===================================================================== -->
+        <section id="tab-pathway" class="tab-panel space-y-6">
+
+            <!-- Interactive Hungry Bone Syndrome (HBS) Risk Stratifier -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-break-inside-avoid">
+                <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Hungry Bone Syndrome (HBS) Risk Stratifier</h2>
+                        <p class="text-xs text-slate-500">Select preoperative and surgical risk factors to estimate expected calcium &amp; calcitriol requirements.</p>
+                    </div>
+                    <div id="hbs-risk-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 self-start sm:self-auto">
+                        Lower Risk (0/5 factors)
+                    </div>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Risk Factor Checkboxes -->
+                    <div class="lg:col-span-5 space-y-2.5">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">HBS Risk Factors</p>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                            <input type="checkbox" class="hbs-checkbox h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+                            <span class="text-sm font-medium text-slate-800">High preoperative PTH</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                            <input type="checkbox" class="hbs-checkbox h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+                            <span class="text-sm font-medium text-slate-800">Elevated preoperative Alkaline Phosphatase (ALP)</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                            <input type="checkbox" class="hbs-checkbox h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+                            <span class="text-sm font-medium text-slate-800">Low preoperative serum calcium</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                            <input type="checkbox" class="hbs-checkbox h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+                            <span class="text-sm font-medium text-slate-800">Younger age</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                            <input type="checkbox" class="hbs-checkbox h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+                            <span class="text-sm font-medium text-slate-800">Total Parathyroidectomy (vs. subtotal)</span>
+                        </label>
+                    </div>
+
+                    <!-- Expected Requirements Comparison -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div id="card-no-hbs" class="rounded-xl border-2 border-teal-600 bg-teal-50/40 p-5 transition-all">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-sm font-bold text-teal-900">Without HBS</h3>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-100 text-teal-800">Standard</span>
+                            </div>
+                            <ul class="space-y-2.5 text-xs text-slate-700">
+                                <li class="flex justify-between border-b border-teal-100 pb-1.5">
+                                    <span class="text-slate-500">Week 1 Elemental Ca:</span>
+                                    <span class="font-bold text-slate-900">~4.0 g/day</span>
+                                </li>
+                                <li class="flex justify-between border-b border-teal-100 pb-1.5">
+                                    <span class="text-slate-500">1-Year Elemental Ca:</span>
+                                    <span class="font-bold text-slate-900">~1.5 g/day</span>
+                                </li>
+                                <li class="flex justify-between border-b border-teal-100 pb-1.5">
+                                    <span class="text-slate-500">Calcitriol Trajectory:</span>
+                                    <span class="font-bold text-slate-900">~2.0 &rarr; 0.5 mcg/day</span>
+                                </li>
+                                <li class="text-[11px] text-slate-600 pt-1">
+                                    <strong>Pill Burden Note:</strong> At 240 mg elemental/tab, 4 g/day = ~17 tablets/day. Plan IV backup &amp; dialysate strategy early.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div id="card-with-hbs" class="rounded-xl border border-slate-200 bg-slate-50/60 p-5 transition-all">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-sm font-bold text-slate-900">With HBS</h3>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">High Demand</span>
+                            </div>
+                            <ul class="space-y-2.5 text-xs text-slate-700">
+                                <li class="flex justify-between border-b border-slate-200 pb-1.5">
+                                    <span class="text-slate-500">Week 1 Elemental Ca:</span>
+                                    <span class="font-bold text-slate-900">~8.5 g/day</span>
+                                </li>
+                                <li class="flex justify-between border-b border-slate-200 pb-1.5">
+                                    <span class="text-slate-500">1-Year Elemental Ca:</span>
+                                    <span class="font-bold text-slate-900">~5.5 g/day</span>
+                                </li>
+                                <li class="flex justify-between border-b border-slate-200 pb-1.5">
+                                    <span class="text-slate-500">Calcitriol Needs:</span>
+                                    <span class="font-bold text-slate-900">2&ndash;2.5&times; higher</span>
+                                </li>
+                                <li class="text-[11px] text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200/70">
+                                    <strong>Nadir Timing:</strong> Serum calcium typically reaches its lowest point at <strong>2&ndash;3 weeks</strong> post-op.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4-Phase Clinical Pathway Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Phase 1 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 print-break-inside-avoid">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-8 h-8 rounded-lg bg-teal-100 text-teal-800 font-bold text-sm flex items-center justify-center">P1</span>
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Phase 1: Pre-Op &amp; Immediate Post-Op</h3>
+                            <p class="text-xs text-slate-500">Preparation &amp; baseline stabilization</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-teal-600 mt-2 shrink-0"></span>
+                            <span><strong>Preoperative Loading (if feasible):</strong> Calcitriol <strong>0.5&ndash;1 mcg/day</strong> for 3&ndash;5 days before surgery in high-risk HBS patients.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-teal-600 mt-2 shrink-0"></span>
+                            <span><strong>Dialysate Calcium:</strong> Use <strong>3.5 mEq/L</strong> calcium bath for the first 1&ndash;3 weeks. Return to <strong>2.5&ndash;3.0 mEq/L</strong> once stable, per KDIGO.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-teal-600 mt-2 shrink-0"></span>
+                            <span><strong>Baseline Labs:</strong> Check Magnesium, Phosphate, and ALP at baseline. <strong>Replace low Mg</strong> promptly&mdash;hypomagnesemia blunts the response to calcium.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 print-break-inside-avoid">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-8 h-8 rounded-lg bg-teal-100 text-teal-800 font-bold text-sm flex items-center justify-center">P2</span>
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Phase 2: Oral Start (POD 0&ndash;1)</h3>
+                            <p class="text-xs text-slate-500">Initiate once patient tolerates oral intake</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <p class="text-xs font-bold text-slate-800 mb-1.5">Standard Starting Regimen</p>
+                            <p class="text-xs text-slate-700"><strong>Calcitriol:</strong> 1 mcg PO BID (2 mcg/d)</p>
+                            <p class="text-xs text-slate-700 mt-1"><strong>CaCO<sub>3</sub>:</strong> 4 tabs (240 mg elem.) TID (~2.9 g elemental/d)</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+                            <p class="text-xs font-bold text-amber-900 mb-1.5">Predicted Severe HBS</p>
+                            <p class="text-xs text-amber-900"><strong>Calcitriol:</strong> 2 mcg PO BID (4 mcg/d)</p>
+                            <p class="text-xs text-amber-900 mt-1"><strong>CaCO<sub>3</sub>:</strong> 6 tabs TID + QHS dose</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>Meal Timing:</strong> Give <em>between meals</em> when Phos &le; 5.0 mg/dL (maximizes absorption). Give <em>with meals</em> when Phos &gt; 5.0 mg/dL (acts as phosphate binder). Goal Phos: 3.5&ndash;5.0 mg/dL.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Phase 3: Monitoring Schedule & Full Reference Titration Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-break-inside-avoid">
+                <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-teal-100 text-teal-800 font-bold text-sm flex items-center justify-center">P3</span>
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Phase 3: iCa-Based Titration &amp; Monitoring</h3>
+                            <p class="text-xs text-slate-500">Tablet steps assume 240 mg elemental Ca per 600 mg CaCO<sub>3</sub> tablet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monitoring Cadence Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-slate-200 border-b border-slate-200">
+                    <div class="bg-white p-3.5">
+                        <p class="text-[11px] font-bold text-teal-700 uppercase">Post-op 0&ndash;72 h</p>
+                        <p class="text-xs font-semibold text-slate-900 mt-0.5">Every 4&ndash;6 hours</p>
+                    </div>
+                    <div class="bg-white p-3.5">
+                        <p class="text-[11px] font-bold text-teal-700 uppercase">Until Stable</p>
+                        <p class="text-xs font-semibold text-slate-900 mt-0.5">Twice daily (BID)</p>
+                    </div>
+                    <div class="bg-white p-3.5">
+                        <p class="text-[11px] font-bold text-teal-700 uppercase">Post-Discharge</p>
+                        <p class="text-xs font-semibold text-slate-900 mt-0.5">Pre-HD (3&times;/wk) &times; 2 wks</p>
+                    </div>
+                    <div class="bg-white p-3.5">
+                        <p class="text-[11px] font-bold text-teal-700 uppercase">Maintenance</p>
+                        <p class="text-xs font-semibold text-slate-900 mt-0.5">Weekly &times; 1 mo, then monthly</p>
+                    </div>
+                </div>
+
+                <!-- Responsive Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                                <th class="py-3 px-4 font-bold">iCa (mmol/L)</th>
+                                <th class="py-3 px-4 font-bold">Calcium Carbonate (240 mg elem. tabs)</th>
+                                <th class="py-3 px-4 font-bold">Calcitriol</th>
+                                <th class="py-3 px-4 font-bold">Other Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="bg-red-50/50">
+                                <td class="py-3 px-4 font-bold text-red-800 whitespace-nowrap">&lt; 0.90 or symptomatic</td>
+                                <td class="py-3 px-4 text-slate-800">Continue maximum oral dose</td>
+                                <td class="py-3 px-4 text-slate-800">Increase by 0.5&ndash;1 mcg/day (ceiling 4 mcg/day)</td>
+                                <td class="py-3 px-4 text-slate-800">IV Ca gluconate 1&ndash;2 mg elem. Ca/kg/h; cardiac monitoring; check Mg [1,6]</td>
+                            </tr>
+                            <tr class="bg-amber-50/40">
+                                <td class="py-3 px-4 font-bold text-amber-800 whitespace-nowrap">0.90&ndash;0.99</td>
+                                <td class="py-3 px-4 text-slate-800">Increase by +2 tablets per dose</td>
+                                <td class="py-3 px-4 text-slate-800">Increase by +0.5 mcg/day</td>
+                                <td class="py-3 px-4 text-slate-800">Recheck 4&ndash;6 h (inpt) or next HD (outpt); 3.5 mEq/L Ca bath [1]</td>
+                            </tr>
+                            <tr class="bg-yellow-50/40">
+                                <td class="py-3 px-4 font-bold text-yellow-800 whitespace-nowrap">1.00&ndash;1.14</td>
+                                <td class="py-3 px-4 text-slate-800">Increase by +1 tablet per dose</td>
+                                <td class="py-3 px-4 text-slate-800">No change, or +0.25&ndash;0.5 mcg/day if falling on 2 checks</td>
+                                <td class="py-3 px-4 text-slate-800">Check phosphate and Mg [1]</td>
+                            </tr>
+                            <tr class="bg-emerald-50/50">
+                                <td class="py-3 px-4 font-bold text-emerald-800 whitespace-nowrap">1.15&ndash;1.36 (Target)</td>
+                                <td class="py-3 px-4 text-slate-800">No change</td>
+                                <td class="py-3 px-4 text-slate-800">No change</td>
+                                <td class="py-3 px-4 text-slate-800">After 1 week stable &amp; ALP falling, begin Phase 4 taper [1]</td>
+                            </tr>
+                            <tr class="bg-orange-50/40">
+                                <td class="py-3 px-4 font-bold text-orange-800 whitespace-nowrap">1.37&ndash;1.45</td>
+                                <td class="py-3 px-4 text-slate-800">Reduce total daily dose by 25&ndash;33%</td>
+                                <td class="py-3 px-4 text-slate-800">Reduce by 0.25&ndash;0.5 mcg/day</td>
+                                <td class="py-3 px-4 text-slate-800">Recheck at next HD [5]</td>
+                            </tr>
+                            <tr class="bg-red-50/70">
+                                <td class="py-3 px-4 font-bold text-red-900 whitespace-nowrap">&gt; 1.45 or Ca&times;P &gt; 70</td>
+                                <td class="py-3 px-4 text-slate-800">Hold for 24 h, restart at 50%</td>
+                                <td class="py-3 px-4 text-slate-800">Hold until normal, restart at lower dose</td>
+                                <td class="py-3 px-4 text-slate-800">Return to 2.5 mEq/L Ca bath [5,7]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Phase 4: Taper -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 print-break-inside-avoid">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-teal-100 text-teal-800 font-bold text-sm flex items-center justify-center">P4</span>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Phase 4: Taper &amp; Long-Term Maintenance (Weeks to Months)</h3>
+                        <p class="text-xs text-slate-500">De-escalate promptly as bone remineralization completes</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
+                    <div class="space-y-2.5">
+                        <p><strong>1. Taper Calcium First:</strong> Once iCa stays in target range for 1 week and ALP is falling, reduce calcium carbonate by <strong>10&ndash;20% each week</strong>.</p>
+                        <p><strong>2. Taper Calcitriol Second:</strong> Step down calcitriol by <strong>0.25&ndash;0.5 mcg every 2&ndash;4 weeks</strong>, trending toward 0.25&ndash;0.5 mcg/day.</p>
+                    </div>
+                    <div class="space-y-2.5">
+                        <p><strong>3. ALP Trajectory:</strong> ALP typically stabilizes by ~3 months and serves as a key marker that HBS is resolving.</p>
+                        <p><strong>4. PTH &amp; Adynamic Bone:</strong> Undetectable PTH after total PTX requires lifelong calcitriol + calcium. Avoid oversuppression/hypercalcemia to prevent adynamic bone disease.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: SAFETY GUARDRAILS & REFERENCES                                 -->
+        <!-- ===================================================================== -->
+        <section id="tab-safety" class="tab-panel space-y-6">
+
+            <!-- Safety Checklist Cards -->
+            <div>
+                <h2 class="text-base font-bold text-slate-900 mb-3">Clinical Safety Guardrails</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-break-inside-avoid">
+                        <div class="w-9 h-9 rounded-lg bg-red-100 text-red-700 flex items-center justify-center mb-3 font-bold text-sm">!</div>
+                        <h3 class="text-sm font-bold text-slate-900 mb-1.5">Rebound Hypercalcemia</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            High-dose calcium plus calcitriol can rapidly trigger hypercalcemia once skeletal uptake slows. Taper promptly as iCa trends upward and ALP declines [5,8].
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-break-inside-avoid">
+                        <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center mb-3 font-bold text-sm">PPI</div>
+                        <h3 class="text-sm font-bold text-slate-900 mb-1.5">Acid Suppression (PPIs)</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Proton pump inhibitors reduce gastric acid required for calcium carbonate absorption. Consider switching to <strong>calcium acetate</strong> (169 mg elemental/tab) or using IV calcium [3].
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-break-inside-avoid">
+                        <div class="w-9 h-9 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center mb-3 font-bold text-sm">Rx</div>
+                        <h3 class="text-sm font-bold text-slate-900 mb-1.5">Drug Spacing</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Separate oral calcium administration by at least 2&ndash;4 hours from <strong>levothyroxine, fluoroquinolones, tetracyclines, and oral iron</strong> to prevent chelation and malabsorption.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-break-inside-avoid">
+                        <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center mb-3 font-bold text-sm">STOP</div>
+                        <h3 class="text-sm font-bold text-slate-900 mb-1.5">Cinacalcet Discontinuation</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <strong>Stop cinacalcet at the time of surgery.</strong> Continuing calcimimetics post-PTX will severely exacerbate hypocalcemia.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm md:col-span-2 print-break-inside-avoid">
+                        <div class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center mb-3 font-bold text-sm">mg</div>
+                        <h3 class="text-sm font-bold text-slate-900 mb-1.5">Tablet Strength Verification (Elemental vs. Salt Weight)</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            A standard <strong>"600 mg calcium carbonate"</strong> tablet contains <strong>240 mg elemental calcium</strong> (carbonate is 40% elemental Ca) [3]. However, many OTC products labeled "600 mg" actually contain <strong>600 mg elemental calcium</strong> (1,500 mg calcium carbonate). Always verify the Supplement Facts label; if using 600 mg elemental tablets, divide standard tablet counts by ~2.5.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- References List -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-break-inside-avoid">
+                <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
+                    <h2 class="text-base font-bold text-slate-900">Clinical References</h2>
+                </div>
+                <ol class="p-6 space-y-3 text-xs text-slate-700 list-decimal list-inside leading-relaxed">
+                    <li>Lorenz K, Bartsch DK, Sancho JJ, Guigard S, Triponez F. Surgical management of secondary hyperparathyroidism in chronic kidney disease&mdash;a consensus report of the European Society of Endocrine Surgeons. <em>Langenbeck's Archives of Surgery</em>. 2015;400(8):907&ndash;927. doi:10.1007/s00423-015-1344-5.</li>
+                    <li>Kakani E, Sloan D, Sawaya BP, et al. Long-term outcomes and management considerations after parathyroidectomy in the dialysis patient. <em>Seminars in Dialysis</em>. 2019;32(6):541&ndash;552. doi:10.1111/sdi.12833.</li>
+                    <li>Orloff LA, Wiseman SM, Bernet VJ, et al. American Thyroid Association Statement on Postoperative Hypoparathyroidism: Diagnosis, Prevention, and Management in Adults. <em>Thyroid</em>. 2018;28(7):830&ndash;841. doi:10.1089/thy.2017.0309.</li>
+                    <li>Coman A, Tarta C, Marian M, et al. Hungry Bone Syndrome After Parathyroidectomy for Secondary Hyperparathyroidism: Pathogenesis and Contemporary Clinical Considerations. <em>Journal of Clinical Medicine</em>. 2025;14(19):7104. doi:10.3390/jcm14197104.</li>
+                    <li>Ketteler M, Block GA, Evenepoel P, et al. Diagnosis, Evaluation, Prevention, and Treatment of Chronic Kidney Disease&ndash;Mineral and Bone Disorder: Synopsis of the KDIGO 2017 Clinical Practice Guideline Update. <em>Annals of Internal Medicine</em>. 2018;168(6):422&ndash;430. doi:10.7326/M17-2640.</li>
+                    <li>Sam A, Meeran K, Hill N. Calcium homeostasis, hypercalcaemia, and primary hyperparathyroidism. Chapter 24.</li>
+                    <li>U.S. Food and Drug Administration. Calcitriol Prescribing Information. Updated October 10, 2022.</li>
+                    <li>U.S. Food and Drug Administration. CALCITRIOL Prescribing Information. Updated August 22, 2018.</li>
+                    <li>Lin R, Vucak-Dzumhur M, Wong E, Chung H, Elder GJ. Subtotal versus total parathyroidectomy: retrospective patient-centric outcomes in a chronic dialysis population. <em>BMC Nephrology</em>. 2025;26(1):392. doi:10.1186/s12882-025-04335-5.</li>
+                    <li>Salam SN, Khwaja A, Wilkie ME. Pharmacological Management of Secondary Hyperparathyroidism in Patients With Chronic Kidney Disease. <em>Drugs</em>. 2016;76(8):841&ndash;852. doi:10.1007/s40265-016-0575-2.</li>
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-400 no-print">
+        ESRD Post-Parathyroidectomy Clinical Decision Support Prototype &bull; For Educational &amp; Protocol Design Use
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        (function() {
+            // =================================================================
+            // TAB NAVIGATION
+            // =================================================================
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-tab');
+
+                    tabBtns.forEach(b => {
+                        b.classList.remove('active', 'border-teal-700', 'text-teal-800', 'font-semibold');
+                        b.classList.add('border-transparent', 'text-slate-600', 'font-medium');
+                    });
+                    btn.classList.add('active', 'border-teal-700', 'text-teal-800', 'font-semibold');
+                    btn.classList.remove('border-transparent', 'text-slate-600', 'font-medium');
+
+                    tabPanels.forEach(panel => {
+                        panel.classList.toggle('active', panel.id === targetId);
+                    });
+                });
+            });
+
+            // =================================================================
+            // CALCULATOR DOM ELEMENTS
+            // =================================================================
+            const elIca = document.getElementById('input-ica');
+            const elWeight = document.getElementById('input-weight');
+            const elSymptomatic = document.getElementById('input-symptomatic');
+            const elFormulation = document.getElementById('input-formulation');
+            const elTabsPerDose = document.getElementById('input-tabs-per-dose');
+            const elDosesPerDay = document.getElementById('input-doses-per-day');
+            const elCalcitriol = document.getElementById('input-calcitriol');
+            const elPhos = document.getElementById('input-phos');
+            const elTotalCa = document.getElementById('input-total-ca');
+            const elPhase = document.getElementById('input-phase');
+            const elPpi = document.getElementById('input-ppi');
+            const elStableTaper = document.getElementById('input-stable-taper');
+
+            const elStatusBanner = document.getElementById('status-banner');
+            const elMetricElemental = document.getElementById('metric-elemental');
+            const elMetricTablets = document.getElementById('metric-tablets');
+            const elMetricTabletsSub = document.getElementById('metric-tablets-sub');
+            const elMetricCalcitriol = document.getElementById('metric-calcitriol');
+            const elMetricDialysate = document.getElementById('metric-dialysate');
+            const elMetricRecheck = document.getElementById('metric-recheck');
+            const elActionDetails = document.getElementById('action-details');
+            const elAlertsContainer = document.getElementById('alerts-container');
+            const elBadgeCaxp = document.getElementById('badge-caxp');
+
+            // Store latest clinical note text for copying
+            let latestClinicalNote = '';
+
+            // Helper: Round to nearest 0.5 for tablet counts
+            function roundHalf(val) {
+                return Math.round(val * 2) / 2;
+            }
+
+            // Helper: Determine baseline monitoring interval from Care Phase
+            function getPhaseMonitoring(phase) {
+                switch (phase) {
+                    case 'postop_0_72': return 'Every 4–6 h';
+                    case 'inpatient_gt72': return 'Twice daily (BID)';
+                    case 'outpatient_2wks': return 'Pre-HD (3×/wk)';
+                    case 'outpatient_maint': return 'Weekly / Monthly';
+                    default: return 'Every 4–6 h';
+                }
+            }
+
+            // =================================================================
+            // CORE CALCULATION ENGINE
+            // =================================================================
+            function updateProtocol() {
+                const ica = parseFloat(elIca.value);
+                const weight = Math.max(20, parseFloat(elWeight.value) || 70);
+                const isSymptomatic = elSymptomatic.checked;
+
+                const selectedOpt = elFormulation.options[elFormulation.selectedIndex];
+                const elemPerTab = parseFloat(elFormulation.value) || 240;
+                const formName = selectedOpt.getAttribute('data-name');
+                const formType = selectedOpt.getAttribute('data-type');
+
+                const currTabsPerDose = Math.max(0, parseFloat(elTabsPerDose.value) || 0);
+                const dosesPerDay = Math.max(1, parseInt(elDosesPerDay.value, 10) || 3);
+                const currCalcitriol = Math.max(0, parseFloat(elCalcitriol.value) || 0);
+
+                const phos = parseFloat(elPhos.value);
+                const totalCa = parseFloat(elTotalCa.value);
+                const phase = elPhase.value;
+                const isPpi = elPpi.checked;
+                const isStableTaper = elStableTaper.checked;
+
+                const isInpatient = (phase === 'postop_0_72' || phase === 'inpatient_gt72');
+
+                // Ca x P calculation if Total Ca is provided
+                let caxp = null;
+                if (!isNaN(totalCa) && !isNaN(phos) && totalCa > 0 && phos > 0) {
+                    caxp = totalCa * phos;
+                    elBadgeCaxp.textContent = `Ca × P = ${caxp.toFixed(1)}`;
+                    elBadgeCaxp.classList.remove('hidden');
+                    if (caxp > 70) {
+                        elBadgeCaxp.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800';
+                    } else {
+                        elBadgeCaxp.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700';
+                    }
+                } else {
+                    elBadgeCaxp.classList.add('hidden');
+                }
+
+                // Current daily totals
+                const currTotalTabs = currTabsPerDose * dosesPerDay;
+                const currElemMg = currTotalTabs * elemPerTab;
+
+                // Output variables
+                let tierTitle = '';
+                let tierSubtitle = '';
+                let bannerClasses = '';
+                let oralCaAction = '';
+                let calcitriolAction = '';
+                let otherAction = '';
+                let newTabsPerDose = currTabsPerDose;
+                let newTotalTabs = currTotalTabs;
+                let newElemMg = currElemMg;
+                let newCalcitriolDisplay = `${currCalcitriol.toFixed(2)}`;
+                let dialysateTarget = (phase === 'outpatient_maint') ? '2.5–3.0' : '3.5';
+                let recheckInterval = getPhaseMonitoring(phase);
+
+                // Guard against empty/invalid iCa
+                if (isNaN(ica)) {
+                    elStatusBanner.className = 'rounded-2xl border border-slate-200 bg-slate-50 p-5';
+                    elStatusBanner.innerHTML = '<p class="text-sm font-semibold text-slate-700">Enter a valid Ionized Calcium (iCa) value to generate recommendations.</p>';
+                    return;
+                }
+
+                // =============================================================
+                // TIER EVALUATION
+                // =============================================================
+                if (ica < 0.90 || isSymptomatic) {
+                    // CRITICAL HYPOCALCEMIA (RED)
+                    tierTitle = 'CRITICAL HYPOCALCEMIA — Immediate IV Calcium Required';
+                    tierSubtitle = isSymptomatic
+                        ? `Symptomatic hypocalcemia reported (iCa ${ica.toFixed(2)} mmol/L)`
+                        : `iCa ${ica.toFixed(2)} mmol/L (< 0.90 mmol/L threshold)`;
+                    bannerClasses = 'bg-red-50 border-red-300 text-red-900';
+
+                    // IV Calcium Gluconate: 1–2 mg elemental Ca/kg/h
+                    // 10% Ca gluconate = 9.3 mg elemental Ca/mL
+                    const minElemHr = (1 * weight).toFixed(0);
+                    const maxElemHr = (2 * weight).toFixed(0);
+                    const minMlHr = ((1 * weight) / 9.3).toFixed(1);
+                    const maxMlHr = ((2 * weight) / 9.3).toFixed(1);
+
+                    const newCalcMin = Math.min(4.0, currCalcitriol + 0.5);
+                    const newCalcMax = Math.min(4.0, currCalcitriol + 1.0);
+                    newCalcitriolDisplay = (newCalcMin === newCalcMax)
+                        ? `${newCalcMax.toFixed(2)} (max)`
+                        : `${newCalcMin.toFixed(2)}–${newCalcMax.toFixed(2)}`;
+
+                    oralCaAction = `Continue maximum tolerated oral dose (${currTabsPerDose} tabs × ${dosesPerDay}/day = ${(currElemMg/1000).toFixed(2)} g elemental Ca/day).`;
+                    calcitriolAction = `Increase calcitriol by <strong>0.5–1.0 mcg/day</strong> (ceiling 4.0 mcg/day) &rarr; New target: <strong>${newCalcitriolDisplay} mcg/day</strong>.`;
+                    otherAction = `
+                        <div class="p-3.5 rounded-xl bg-red-100/70 border border-red-200 text-red-950 space-y-1.5">
+                            <p class="font-bold text-xs uppercase tracking-wide">IV 10% Calcium Gluconate Infusion (${weight} kg)</p>
+                            <p><strong>Rate:</strong> ${minElemHr}–${maxElemHr} mg elemental Ca/hr (1–2 mg/kg/h)</p>
+                            <p><strong>10% Ca Gluconate Equivalent (9.3 mg elem/mL):</strong> <strong>${minMlHr}–${maxMlHr} mL/hr</strong></p>
+                            <p class="text-xs text-red-800 pt-1">Titrate to normal iCa then wean. Initiate <strong>cardiac telemetry monitoring</strong> and check/replace <strong>Magnesium</strong> immediately.</p>
+                        </div>
+                    `;
+                    dialysateTarget = '3.5';
+                    recheckInterval = 'Every 4–6 h (Urgent)';
+
+                } else if (ica > 1.45 || (caxp !== null && caxp > 70)) {
+                    // CRITICAL HOLD (RED)
+                    tierTitle = 'CRITICAL HOLD — Hypercalcemia / Elevated Ca×P';
+                    tierSubtitle = (ica > 1.45 && caxp > 70)
+                        ? `iCa ${ica.toFixed(2)} mmol/L (> 1.45) AND Ca×P ${caxp.toFixed(1)} (> 70)`
+                        : (ica > 1.45)
+                            ? `iCa ${ica.toFixed(2)} mmol/L (> 1.45 mmol/L threshold)`
+                            : `Ca×P product is ${caxp.toFixed(1)} (> 70 threshold)`;
+                    bannerClasses = 'bg-red-50 border-red-300 text-red-900';
+
+                    const restartTabs = roundHalf(currTotalTabs * 0.5);
+                    newTotalTabs = 0;
+                    newElemMg = 0;
+                    newCalcitriolDisplay = 'HOLD';
+
+                    oralCaAction = `<strong>HOLD oral calcium for 24 hours.</strong> Once iCa normalizes, restart at 50% of previous dose (~${restartTabs} tabs/day or ${(currElemMg * 0.5 / 1000).toFixed(2)} g elemental/day).`;
+                    calcitriolAction = `<strong>HOLD calcitriol</strong> until iCa returns to normal range, then restart at a lower dose.`;
+                    otherAction = `Return dialysate calcium bath to <strong>2.5 mEq/L</strong> immediately. Re-evaluate bone turnover (ALP) for resolution of HBS.`;
+                    dialysateTarget = '2.5';
+                    recheckInterval = isInpatient ? 'In 6–12 h' : 'Next HD session';
+
+                } else if (ica >= 1.37 && ica <= 1.45) {
+                    // MILD HIGH (ORANGE)
+                    tierTitle = 'MILD HYPERCALCEMIA — Step Down Regimen';
+                    tierSubtitle = `iCa ${ica.toFixed(2)} mmol/L (1.37–1.45 mmol/L range)`;
+                    bannerClasses = 'bg-orange-50 border-orange-300 text-orange-900';
+
+                    const reducedTabsMin = roundHalf(currTotalTabs * 0.67);
+                    const reducedTabsMax = roundHalf(currTotalTabs * 0.75);
+                    newTotalTabs = roundHalf(currTotalTabs * 0.70);
+                    newElemMg = newTotalTabs * elemPerTab;
+
+                    const calcMin = Math.max(0, currCalcitriol - 0.5);
+                    const calcMax = Math.max(0, currCalcitriol - 0.25);
+                    newCalcitriolDisplay = (calcMin === calcMax) ? `${calcMin.toFixed(2)}` : `${calcMin.toFixed(2)}–${calcMax.toFixed(2)}`;
+
+                    oralCaAction = `Reduce total daily oral calcium by <strong>25–33%</strong> &rarr; New target: <strong>${reducedTabsMin}–${reducedTabsMax} tabs/day</strong> (~${(reducedTabsMin * elemPerTab / 1000).toFixed(2)}–${(reducedTabsMax * elemPerTab / 1000).toFixed(2)} g elemental/day).`;
+                    calcitriolAction = `Reduce calcitriol by <strong>0.25–0.5 mcg/day</strong> &rarr; New target: <strong>${newCalcitriolDisplay} mcg/day</strong>.`;
+                    otherAction = `Recheck iCa at next hemodialysis session (or in 12–24 h if inpatient). Consider stepping dialysate bath down to 2.5–3.0 mEq/L.`;
+                    dialysateTarget = '2.5–3.0';
+                    recheckInterval = isInpatient ? 'In 12–24 h' : 'Next HD session';
+
+                } else if (ica >= 1.15 && ica <= 1.36) {
+                    // TARGET RANGE (GREEN)
+                    tierTitle = isStableTaper ? 'IN TARGET RANGE — Eligible for Phase 4 Taper' : 'IN TARGET RANGE — Maintain Current Regimen';
+                    tierSubtitle = `iCa ${ica.toFixed(2)} mmol/L (Goal: 1.15–1.36 mmol/L)`;
+                    bannerClasses = 'bg-emerald-50 border-emerald-300 text-emerald-900';
+
+                    if (isStableTaper) {
+                        const taperTabsMin = roundHalf(currTotalTabs * 0.80);
+                        const taperTabsMax = roundHalf(currTotalTabs * 0.90);
+                        newTotalTabs = roundHalf(currTotalTabs * 0.85);
+                        newElemMg = newTotalTabs * elemPerTab;
+                        oralCaAction = `<strong>Phase 4 Taper:</strong> Reduce calcium first by <strong>10–20% per week</strong> &rarr; Target <strong>${taperTabsMin}–${taperTabsMax} tabs/day</strong> (~${(newElemMg/1000).toFixed(2)} g elemental/day).`;
+                        calcitriolAction = `Hold calcitriol steady during initial Ca taper; then step down by <strong>0.25–0.5 mcg every 2–4 weeks</strong> toward 0.25–0.5 mcg/day.`;
+                        otherAction = `ALP typically stabilizes by ~3 months. If total PTX with undetectable PTH, maintain lifelong low-dose calcitriol + calcium while avoiding hypercalcemia.`;
+                        dialysateTarget = '2.5–3.0';
+                    } else {
+                        oralCaAction = `<strong>No change</strong> to oral calcium (${currTabsPerDose} tabs × ${dosesPerDay}/day = ${(currElemMg/1000).toFixed(2)} g elemental/day).`;
+                        calcitriolAction = `<strong>No change</strong> to calcitriol (${currCalcitriol.toFixed(2)} mcg/day).`;
+                        otherAction = `Once stable in target range for &ge; 1 week and ALP is falling, begin Phase 4 taper.`;
+                    }
+
+                } else if (ica >= 1.00 && ica <= 1.14) {
+                    // MILD LOW (YELLOW)
+                    tierTitle = 'MILD HYPOCALCEMIA — Modest Oral Escalation';
+                    tierSubtitle = `iCa ${ica.toFixed(2)} mmol/L (1.00–1.14 mmol/L range)`;
+                    bannerClasses = 'bg-yellow-50 border-yellow-300 text-yellow-900';
+
+                    // Equivalent of +1 standard tablet (+240 mg elemental) per dose
+                    const addTabsPerDose = roundHalf(240 / elemPerTab);
+                    newTabsPerDose = currTabsPerDose + addTabsPerDose;
+                    newTotalTabs = newTabsPerDose * dosesPerDay;
+                    newElemMg = newTotalTabs * elemPerTab;
+
+                    oralCaAction = `Increase oral calcium by equivalent of <strong>+240 mg elemental Ca per dose</strong> (+${addTabsPerDose} tab/dose of selected formulation) &rarr; New regimen: <strong>${newTabsPerDose} tabs × ${dosesPerDay}/day</strong> (${newTotalTabs} tabs/day).`;
+                    calcitriolAction = `<strong>No change</strong> (${currCalcitriol.toFixed(2)} mcg/day), OR increase by <strong>+0.25–0.5 mcg/day</strong> if iCa is still falling on 2 consecutive checks.`;
+                    otherAction = `Check serum <strong>Phosphate</strong> and <strong>Magnesium</strong>; replace Mg if low.`;
+
+                } else {
+                    // HIGH-PRIORITY LOW: 0.90–0.99 (AMBER)
+                    tierTitle = 'MODERATE HYPOCALCEMIA — Aggressive Oral Escalation';
+                    tierSubtitle = `iCa ${ica.toFixed(2)} mmol/L (0.90–0.99 mmol/L range)`;
+                    bannerClasses = 'bg-amber-50 border-amber-300 text-amber-900';
+
+                    // Equivalent of +2 standard tablets (+480 mg elemental) per dose
+                    const addTabsPerDose = roundHalf(480 / elemPerTab);
+                    newTabsPerDose = currTabsPerDose + addTabsPerDose;
+                    newTotalTabs = newTabsPerDose * dosesPerDay;
+                    newElemMg = newTotalTabs * elemPerTab;
+
+                    const newCalc = Math.min(4.0, currCalcitriol + 0.5);
+                    newCalcitriolDisplay = `${newCalc.toFixed(2)}`;
+
+                    oralCaAction = `Increase oral calcium by equivalent of <strong>+480 mg elemental Ca per dose</strong> (+${addTabsPerDose} tabs/dose of selected formulation) &rarr; New regimen: <strong>${newTabsPerDose} tabs × ${dosesPerDay}/day</strong> (${newTotalTabs} tabs/day).`;
+                    calcitriolAction = `Increase calcitriol by <strong>+0.5 mcg/day</strong> (cap 4.0 mcg/day) &rarr; New target: <strong>${newCalcitriolDisplay} mcg/day</strong>.`;
+                    otherAction = `Use <strong>3.5 mEq/L calcium dialysate bath</strong>. Recheck iCa in <strong>4–6 hours</strong> (inpatient) or at <strong>next HD session</strong> (outpatient).`;
+                    dialysateTarget = '3.5';
+                    recheckInterval = isInpatient ? 'In 4–6 hours' : 'Next HD session';
+                }
+
+                // =============================================================
+                // RENDER STATUS BANNER & METRICS
+                // =============================================================
+                elStatusBanner.className = `rounded-2xl border p-5 shadow-sm transition-all ${bannerClasses}`;
+                elStatusBanner.innerHTML = `
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold tracking-tight">${tierTitle}</h2>
+                            <p class="text-xs sm:text-sm opacity-90 mt-0.5 font-medium">${tierSubtitle}</p>
+                        </div>
+                        <span class="shrink-0 text-xl font-extrabold tracking-tight px-3 py-1 rounded-xl bg-white/60 border border-current/15">
+                            ${ica.toFixed(2)} <span class="text-xs font-semibold">mmol/L</span>
+                        </span>
+                    </div>
+                `;
+
+                elMetricElemental.textContent = (newElemMg === 0 && (ica > 1.45 || (caxp && caxp > 70)))
+                    ? 'HOLD'
+                    : `${(newElemMg / 1000).toFixed(2)} g`;
+
+                elMetricTablets.textContent = (newTotalTabs === 0 && (ica > 1.45 || (caxp && caxp > 70)))
+                    ? 'HOLD'
+                    : `${newTotalTabs}`;
+
+                if (newTotalTabs > 12) {
+                    elMetricTablets.className = 'text-lg font-bold text-amber-700 mt-1';
+                    elMetricTabletsSub.innerHTML = '<span class="text-amber-700 font-semibold">High pill burden (&gt;12/d)</span>';
+                } else {
+                    elMetricTablets.className = 'text-lg font-bold text-slate-900 mt-1';
+                    elMetricTabletsSub.textContent = 'tabs / day';
+                }
+
+                elMetricCalcitriol.textContent = newCalcitriolDisplay;
+                elMetricDialysate.textContent = dialysateTarget;
+                elMetricRecheck.textContent = recheckInterval;
+
+                elActionDetails.innerHTML = `
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="flex items-start gap-3">
+                            <span class="shrink-0 w-24 text-xs font-bold text-slate-500 uppercase pt-0.5">Oral Calcium</span>
+                            <div class="text-sm text-slate-800 leading-relaxed">${oralCaAction}</div>
+                        </div>
+                        <hr class="border-slate-100">
+                        <div class="flex items-start gap-3">
+                            <span class="shrink-0 w-24 text-xs font-bold text-slate-500 uppercase pt-0.5">Calcitriol</span>
+                            <div class="text-sm text-slate-800 leading-relaxed">${calcitriolAction}</div>
+                        </div>
+                        <hr class="border-slate-100">
+                        <div class="flex items-start gap-3">
+                            <span class="shrink-0 w-24 text-xs font-bold text-slate-500 uppercase pt-0.5">Other Actions</span>
+                            <div class="text-sm text-slate-800 leading-relaxed flex-1">${otherAction}</div>
+                        </div>
+                    </div>
+                `;
+
+                // =============================================================
+                // RENDER DYNAMIC ADMINISTRATION & SAFETY ALERTS
+                // =============================================================
+                const alerts = [];
+
+                // 1. Meal Timing based on Phosphate
+                if (!isNaN(phos)) {
+                    if (phos <= 5.0) {
+                        alerts.push({
+                            type: 'teal',
+                            title: `Meal Timing (Phos ${phos.toFixed(1)} mg/dL ≤ 5.0)`,
+                            text: 'Take oral calcium BETWEEN meals to maximize intestinal calcium absorption (goal Phos: 3.5–5.0 mg/dL).'
+                        });
+                    } else {
+                        alerts.push({
+                            type: 'amber',
+                            title: `Meal Timing (Phos ${phos.toFixed(1)} mg/dL > 5.0)`,
+                            text: 'Take oral calcium WITH meals so calcium carbonate/acetate also functions as a phosphate binder.'
+                        });
+                    }
+                }
+
+                // 2. PPI Alert
+                if (isPpi && formType === 'carbonate') {
+                    alerts.push({
+                        type: 'amber',
+                        title: 'PPI Interaction with Calcium Carbonate',
+                        text: 'Proton pump inhibitors reduce gastric acid and impair calcium carbonate absorption. Consider switching to Calcium Acetate (169 mg elemental/tab) or using IV calcium.'
+                    });
+                }
+
+                // 3. Ca x P > 70 Alert
+                if (caxp !== null && caxp > 70) {
+                    alerts.push({
+                        type: 'red',
+                        title: `High-Priority Ca × P Alert (${caxp.toFixed(1)} > 70)`,
+                        text: 'Elevated calcium-phosphate product increases risk of vascular and soft-tissue calcification. Hold calcium/calcitriol per protocol and return to 2.5 mEq/L Ca bath.'
+                    });
+                }
+
+                // 4. Pill Burden Alert
+                if (newTotalTabs > 12) {
+                    alerts.push({
+                        type: 'slate',
+                        title: `High Pill Burden (${newTotalTabs} tablets/day)`,
+                        text: 'Consider switching to 1,500 mg Calcium Carbonate (600 mg elemental/tab) to reduce tablet count, and ensure IV backup / 3.5 mEq/L dialysate strategy is active.'
+                    });
+                }
+
+                const alertColorMap = {
+                    teal: 'bg-teal-50 border-teal-200 text-teal-900',
+                    amber: 'bg-amber-50 border-amber-200 text-amber-900',
+                    red: 'bg-red-50 border-red-200 text-red-900',
+                    slate: 'bg-slate-50 border-slate-200 text-slate-800'
+                };
+
+                elAlertsContainer.innerHTML = alerts.map(a => `
+                    <div class="p-3.5 rounded-xl border text-xs leading-relaxed ${alertColorMap[a.type]}">
+                        <p class="font-bold mb-0.5">${a.title}</p>
+                        <p class="opacity-90">${a.text}</p>
+                    </div>
+                `).join('');
+
+                // =============================================================
+                // BUILD EHR-READY CLINICAL NOTE SUMMARY
+                // =============================================================
+                const stripHtml = (str) => str.replace(/<[^>]*>?/gm, '').replace(/\s+/g, ' ').trim();
+                latestClinicalNote = [
+                    'ESRD POST-PARATHYROIDECTOMY (PTX) PROTOCOL SUMMARY',
+                    '--------------------------------------------------',
+                    `Ionized Calcium (iCa): ${ica.toFixed(2)} mmol/L${isSymptomatic ? ' [SYMPTOMATIC]' : ''}`,
+                    `Weight: ${weight} kg | Serum Phos: ${!isNaN(phos) ? phos.toFixed(1) + ' mg/dL' : 'N/A'}${caxp ? ' | Ca x P: ' + caxp.toFixed(1) : ''}`,
+                    `Current Regimen: ${currTabsPerDose} tabs x ${dosesPerDay}/day of ${formName}; Calcitriol ${currCalcitriol.toFixed(2)} mcg/day`,
+                    `Status: ${tierTitle}`,
+                    '',
+                    'RECOMMENDATIONS:',
+                    `- Oral Calcium: ${stripHtml(oralCaAction)}`,
+                    `- Calcitriol: ${stripHtml(calcitriolAction)}`,
+                    `- Other Actions: ${stripHtml(otherAction)}`,
+                    `- Dialysate Ca Bath: ${dialysateTarget} mEq/L`,
+                    `- Next iCa Check: ${recheckInterval}`,
+                    `- Meal Timing: ${!isNaN(phos) && phos > 5.0 ? 'Take WITH meals (Phos > 5.0)' : 'Take BETWEEN meals (Phos <= 5.0)'}`,
+                    isPpi && formType === 'carbonate' ? '- ALERT: Patient on PPI + CaCO3; consider switching to Calcium Acetate.' : ''
+                ].filter(Boolean).join('\n');
+            }
+
+            // Attach listeners to all calculator inputs
+            [elIca, elWeight, elSymptomatic, elFormulation, elTabsPerDose, elDosesPerDay, elCalcitriol, elPhos, elTotalCa, elPhase, elPpi, elStableTaper]
+                .forEach(el => {
+                    el.addEventListener('input', updateProtocol);
+                    el.addEventListener('change', updateProtocol);
+                });
+
+            // Reset Defaults Button
+            document.getElementById('btn-reset').addEventListener('click', () => {
+                elIca.value = '1.05';
+                elWeight.value = '70';
+                elSymptomatic.checked = false;
+                elFormulation.value = '240';
+                elTabsPerDose.value = '4';
+                elDosesPerDay.value = '3';
+                elCalcitriol.value = '2.0';
+                elPhos.value = '4.2';
+                elTotalCa.value = '';
+                elPhase.value = 'postop_0_72';
+                elPpi.checked = false;
+                elStableTaper.checked = false;
+                updateProtocol();
+            });
+
+            // Copy Clinical Note Summary (using document.execCommand for iframe compatibility)
+            const btnCopy = document.getElementById('btn-copy-note');
+            const copyBtnText = document.getElementById('copy-btn-text');
+            btnCopy.addEventListener('click', () => {
+                try {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = latestClinicalNote;
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+
+                    copyBtnText.textContent = 'Copied to Clipboard!';
+                    btnCopy.classList.remove('bg-teal-700', 'hover:bg-teal-800');
+                    btnCopy.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+                    setTimeout(() => {
+                        copyBtnText.textContent = 'Copy Clinical Note Summary';
+                        btnCopy.classList.add('bg-teal-700', 'hover:bg-teal-800');
+                        btnCopy.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                    }, 2200);
+                } catch (err) {
+                    copyBtnText.textContent = 'Copy Failed';
+                }
+            });
+
+            // =================================================================
+            // TAB 2: HBS RISK STRATIFIER
+            // =================================================================
+            const hbsCheckboxes = document.querySelectorAll('.hbs-checkbox');
+            const hbsBadge = document.getElementById('hbs-risk-badge');
+            const cardNoHbs = document.getElementById('card-no-hbs');
+            const cardWithHbs = document.getElementById('card-with-hbs');
+
+            function updateHbsRisk() {
+                let count = 0;
+                hbsCheckboxes.forEach(cb => { if (cb.checked) count++; });
+
+                if (count === 0) {
+                    hbsBadge.textContent = 'Lower Risk (0/5 factors)';
+                    hbsBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+                    cardNoHbs.className = 'rounded-xl border-2 border-teal-600 bg-teal-50/40 p-5 transition-all';
+                    cardWithHbs.className = 'rounded-xl border border-slate-200 bg-slate-50/60 p-5 transition-all opacity-75';
+                } else if (count <= 2) {
+                    hbsBadge.textContent = `Moderate HBS Risk (${count}/5 factors)`;
+                    hbsBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+                    cardNoHbs.className = 'rounded-xl border border-slate-200 bg-slate-50/60 p-5 transition-all';
+                    cardWithHbs.className = 'rounded-xl border-2 border-amber-500 bg-amber-50/40 p-5 transition-all';
+                } else {
+                    hbsBadge.textContent = `High HBS Risk (${count}/5 factors)`;
+                    hbsBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800';
+                    cardNoHbs.className = 'rounded-xl border border-slate-200 bg-slate-50/60 p-5 transition-all opacity-70';
+                    cardWithHbs.className = 'rounded-xl border-2 border-red-500 bg-red-50/40 p-5 transition-all';
+                }
+            }
+
+            hbsCheckboxes.forEach(cb => cb.addEventListener('change', updateHbsRisk));
+
+            // Initial render
+            updateProtocol();
+            updateHbsRisk();
+        })();
+    </script>
+</body>
+</html>
