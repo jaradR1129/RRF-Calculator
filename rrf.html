@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Residual Renal Function Calculator</title>
+    <title>Residual Renal Function Calculator | HemoSuite</title>
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
@@ -14,86 +14,105 @@
             --primary-hover: #4338ca;
             --primary-light: #f5f3ff;
             --accent: #06b6d4;
-            --bg-body: #f8fafc;
+            --bg-body: #f1f5f9;
             --bg-card: #ffffff;
-            --bg-section: #ffffff;
+            --bg-section: #f8fafc;
             --text-main: #1e293b;
             --text-muted: #64748b;
             --border: #e2e8f0;
-            --input-bg: #f8fafc;
+            --input-bg: #ffffff;
+            --ai-bg: #fdfcfe;
+            --ai-header-bg: #faf5ff;
+            --ai-border: #e9d5ff;
+            --ai-accent: #7e22ce;
+            --ai-content-bg: #ffffff;
             --success: #10b981;
             --danger: #ef4444;
             --warning: #f59e0b;
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
             --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
             --radius-md: 12px;
-            --radius-lg: 24px;
+            --radius-lg: 22px;
         }
 
         body.dark-mode {
-            --bg-body: #0f172a;
-            --bg-card: #1e293b;
+            --bg-body: #0b1120;
+            --bg-card: #111827;
             --bg-section: #1e293b;
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
-            --border: #334155;
+            --border: #2d3a4f;
             --input-bg: #0f172a;
-            --primary-light: #312e81;
+            --primary-light: rgba(99, 102, 241, 0.16);
+            --ai-bg: #17152b;
+            --ai-header-bg: #221c3d;
+            --ai-border: #3b2f63;
+            --ai-accent: #c084fc;
+            --ai-content-bg: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-body);
             color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            align-items: center;
             min-height: 100vh;
             margin: 0;
-            padding: 20px;
-            line-height: 1.6;
-            transition: all 0.3s ease;
+            padding: 18px 22px 36px;
+            line-height: 1.55;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         .calculator-container {
             width: 100%;
-            max-width: 620px;
+            max-width: 1560px;
+            margin: 0 auto;
             background: var(--bg-card);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-lg);
             border: 1px solid var(--border);
             overflow: hidden;
-            position: relative;
+        }
+
+        .header {
+            padding: 20px 32px 26px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(135deg, var(--primary-light) 0%, transparent 100%);
         }
 
         .action-bar {
             display: flex;
             align-items: center;
-            justify-content: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
             flex-wrap: wrap;
             gap: 10px;
-            padding: 20px 30px 0;
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 10;
         }
 
         .switch-app-btn {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
             background: var(--bg-card);
             border: 1px solid var(--border);
             color: var(--primary);
-            padding: 0 16px;
-            height: 42px;
-            border-radius: 21px;
+            padding: 0 15px;
+            height: 40px;
+            border-radius: 20px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             transition: all 0.2s ease;
             box-shadow: var(--shadow-sm);
             white-space: nowrap;
@@ -101,18 +120,18 @@
 
         .switch-app-btn:hover {
             border-color: var(--primary);
-            transform: translateY(-2px);
+            transform: translateY(-1px);
             background: var(--primary-light);
         }
 
         .icon-btn {
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             background: var(--bg-card);
             border: 1px solid var(--border);
             color: var(--text-muted);
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
@@ -123,75 +142,71 @@
         .icon-btn:hover {
             border-color: var(--primary);
             color: var(--primary);
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
-        .header {
-            padding: 90px 40px 30px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-            background: linear-gradient(135deg, var(--primary-light) 0%, transparent 100%);
-        }
-
-        @media (max-width: 600px) {
-            .action-bar {
-                padding: 16px 20px 0;
-                gap: 8px;
-            }
-            .switch-app-btn {
-                padding: 0 12px;
-                height: 38px;
-                font-size: 0.8rem;
-            }
-            .icon-btn {
-                width: 38px;
-                height: 38px;
-            }
-            .header {
-                padding: 120px 24px 24px;
-            }
+        .header-title-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .header h1 {
             margin: 0;
-            font-size: 1.8rem;
+            font-size: clamp(1.55rem, 2.4vw, 2rem);
             font-weight: 800;
             letter-spacing: -0.03em;
             color: var(--primary);
         }
 
         .header p {
-            margin: 8px 0 0;
+            margin: 4px 0 0;
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             font-weight: 500;
         }
 
         .form-body {
-            padding: 40px;
+            padding: 28px 32px 32px;
+        }
+
+        /* 3-Column Full-Width Input Layout on Desktop */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            align-items: stretch;
         }
 
         .section-group {
-            margin-bottom: 40px;
+            background: var(--bg-section);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
         }
 
         .section-header {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.09em;
             color: var(--primary);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .section-header svg {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             color: var(--primary);
-            opacity: 0.8;
+            flex-shrink: 0;
         }
 
         .section-header::after {
@@ -203,8 +218,8 @@
 
         .input-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
         }
 
         .full-width {
@@ -213,9 +228,9 @@
 
         .field-label {
             display: block;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             color: var(--text-main);
         }
 
@@ -226,19 +241,22 @@
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
             transition: all 0.2s ease;
+            overflow: hidden;
         }
 
         .input-container:focus-within {
             border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
         }
 
-        .input-container input, .input-container select {
+        .input-container input,
+        .input-container select {
             flex: 1;
+            min-width: 0;
             background: transparent;
             border: none;
-            padding: 14px 16px;
-            font-size: 1rem;
+            padding: 12px 14px;
+            font-size: 0.98rem;
             color: var(--text-main);
             outline: none;
             font-family: inherit;
@@ -246,19 +264,23 @@
         }
 
         .input-suffix {
-            padding: 0 16px;
+            padding: 0 12px;
             display: flex;
             align-items: center;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             color: var(--text-muted);
-            background: rgba(0,0,0,0.02);
+            background: rgba(148, 163, 184, 0.08);
             border-left: 1px solid var(--border);
+            white-space: nowrap;
         }
 
         select.unit-select {
+            flex: 0 0 auto;
+            width: auto;
             border: none;
-            background: transparent;
+            border-left: 1px solid var(--border);
+            background: rgba(148, 163, 184, 0.08);
             padding: 0 10px;
             font-size: 0.75rem;
             font-weight: 700;
@@ -267,90 +289,129 @@
             outline: none;
         }
 
+        .rx-note {
+            margin-top: auto;
+            padding-top: 16px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .submit-row {
+            margin-top: 22px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
         .calculate-btn {
             width: 100%;
-            padding: 18px;
+            max-width: 420px;
+            padding: 16px 28px;
             background: var(--primary);
             color: white;
             border: none;
             border-radius: var(--radius-md);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .calculate-btn:hover {
             background: var(--primary-hover);
             transform: translateY(-2px);
-            box-shadow: 0 15px 20px -3px rgba(79, 70, 229, 0.4);
+            box-shadow: 0 14px 20px -3px rgba(79, 70, 229, 0.36);
         }
 
         .results-section {
             display: none;
-            margin-top: 40px;
-            padding: 30px;
+            margin-top: 28px;
+            padding: 26px;
             background: var(--bg-section);
-            border: 2px solid var(--border);
+            border: 1.5px solid var(--border);
             border-radius: var(--radius-lg);
-            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(16px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 2-Column Results + AI Dashboard on Desktop */
+        .results-dashboard {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            gap: 26px;
+            align-items: start;
+        }
+
+        .metrics-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
         }
 
         .results-header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 18px;
         }
 
         .score-hero {
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-bottom: 25px;
         }
 
         .score-value {
-            font-size: 4rem;
+            font-size: 3.75rem;
             font-weight: 900;
             color: var(--primary);
             line-height: 1;
         }
 
         .score-label {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.18em;
             color: var(--text-muted);
-            margin-top: 10px;
+            margin-top: 8px;
+        }
+
+        .target-indicator {
+            margin: 18px 0 22px;
+            padding: 13px 16px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
         .stats-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
         }
 
         .stat-card {
-            background: var(--bg-body);
-            padding: 15px;
+            background: var(--bg-section);
+            padding: 14px;
             border-radius: var(--radius-md);
             border: 1px solid var(--border);
         }
 
         .stat-card span:first-child {
             display: block;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 800;
             color: var(--text-muted);
             text-transform: uppercase;
@@ -358,34 +419,23 @@
         }
 
         .stat-card span:last-child {
+            font-size: 1.05rem;
             font-weight: 700;
             color: var(--text-main);
         }
 
-        .target-indicator {
-            margin-top: 25px;
-            padding: 15px;
-            border-radius: var(--radius-md);
-            text-align: center;
-            font-weight: 800;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
         .ai-assistant-container {
-            margin-top: 35px;
-            background: #fdfcfe;
-            border: 1px solid #e9d5ff;
-            border-radius: var(--radius-md);
+            background: var(--ai-bg);
+            border: 1px solid var(--ai-border);
+            border-radius: 18px;
             overflow: hidden;
             box-shadow: 0 4px 6px -1px rgba(126, 34, 206, 0.05);
         }
 
         .ai-header {
-            background: #faf5ff;
-            padding: 18px 24px;
-            border-bottom: 1px solid #e9d5ff;
+            background: var(--ai-header-bg);
+            padding: 16px 22px;
+            border-bottom: 1px solid var(--ai-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -393,34 +443,34 @@
 
         .ai-header h3 {
             margin: 0;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 800;
-            color: #7e22ce;
+            color: var(--ai-accent);
             text-transform: uppercase;
             letter-spacing: 0.05em;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .ai-body {
-            padding: 24px;
+            padding: 20px 22px 22px;
         }
 
         .ai-nav {
             display: flex;
-            gap: 12px;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #f1f5f9;
+            gap: 10px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
             padding-bottom: 12px;
         }
 
         .ai-nav-btn {
             background: transparent;
-            border: 2px solid transparent;
-            padding: 8px 16px;
+            border: 1.5px solid transparent;
+            padding: 8px 14px;
             border-radius: var(--radius-md);
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
@@ -431,32 +481,33 @@
         }
 
         .ai-nav-btn.active {
-            background: #f5f3ff;
-            color: #7e22ce;
-            border-color: #7e22ce;
+            background: var(--primary-light);
+            color: var(--ai-accent);
+            border-color: var(--ai-accent);
         }
 
         .ai-content {
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             color: var(--text-main);
-            line-height: 1.6;
+            line-height: 1.62;
             white-space: pre-wrap;
-            min-height: 120px;
-            background: #fff;
-            padding: 16px;
-            border-radius: 8px;
-            border: 1px solid #f1f5f9;
+            min-height: 185px;
+            background: var(--ai-content-bg);
+            padding: 16px 18px;
+            padding-top: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
         }
 
         .ai-copy-btn {
             position: absolute;
-            top: 12px;
-            right: 12px;
-            background: white;
+            top: 10px;
+            right: 10px;
+            background: var(--bg-card);
             border: 1px solid var(--border);
-            padding: 4px 10px;
+            padding: 5px 11px;
             border-radius: 6px;
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
@@ -465,10 +516,15 @@
             gap: 4px;
         }
 
+        .ai-copy-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.8);
+            background: rgba(15, 23, 42, 0.78);
             backdrop-filter: blur(8px);
             z-index: 1000;
             display: none;
@@ -485,11 +541,10 @@
             overflow: hidden;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             border: 1px solid var(--border);
-            animation: fadeIn 0.3s ease;
         }
 
         .modal-header {
-            padding: 24px 32px;
+            padding: 20px 28px;
             background: var(--primary-light);
             border-bottom: 1px solid var(--border);
             display: flex;
@@ -497,23 +552,29 @@
             align-items: center;
         }
 
-        .modal-body { padding: 32px; overflow-x: auto; }
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .modal-body { padding: 28px; overflow-x: auto; }
 
         .guideline-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-        .guideline-table th { background: var(--bg-body); padding: 14px 16px; text-align: left; font-weight: 800; border-bottom: 2px solid var(--border); }
-        .guideline-table td { padding: 16px; border-bottom: 1px solid var(--border); }
+        .guideline-table th { background: var(--bg-section); padding: 14px 16px; text-align: left; font-weight: 800; border-bottom: 2px solid var(--border); }
+        .guideline-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
 
         .fine-print {
-            margin-top: 40px;
-            padding-top: 20px;
+            margin-top: 28px;
+            padding-top: 18px;
             border-top: 1px solid var(--border);
-            font-size: 0.65rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
             text-align: center;
         }
-        
+
         .fine-print p {
-            margin: 5px 0;
+            margin: 4px 0;
         }
 
         .loading-spinner {
@@ -521,54 +582,108 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 40px 20px;
-            color: #7e22ce;
+            padding: 36px 20px;
+            color: var(--ai-accent);
             font-weight: 700;
             font-size: 0.9rem;
-            gap: 15px;
+            gap: 14px;
         }
 
         .spinner {
             width: 24px;
             height: 24px;
-            border: 3px solid #e9d5ff;
-            border-top: 3px solid #7e22ce;
+            border: 3px solid var(--ai-border);
+            border-top: 3px solid var(--ai-accent);
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
 
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
+        /* TABLET & MEDIUM SCREENS */
+        @media (max-width: 1120px) {
+            .sections-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .section-group:last-child {
+                grid-column: span 2;
+            }
+            .results-dashboard {
+                grid-template-columns: 1fr;
+            }
+            .calculate-btn {
+                max-width: 100%;
+            }
+        }
+
+        /* MOBILE SCREENS */
+        @media (max-width: 680px) {
+            body {
+                padding: 10px 10px 28px;
+            }
+            .header {
+                padding: 16px 18px 20px;
+            }
+            .form-body {
+                padding: 18px;
+            }
+            .sections-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-group:last-child {
+                grid-column: span 1;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .switch-app-btn {
+                padding: 0 11px;
+                height: 36px;
+                font-size: 0.78rem;
+            }
+            .icon-btn {
+                width: 36px;
+                height: 36px;
+            }
+        }
+
         /* PRINT STYLES */
         @media print {
-            body { 
-                background: white !important; 
+            body {
+                background: white !important;
                 color: black !important;
                 padding: 0 !important;
             }
-            .action-bar, .calculate-btn, .modal-overlay, .ai-assistant-container, .switch-app-btn { 
-                display: none !important; 
+            .action-bar, .submit-row, .modal-overlay, .ai-assistant-container, .switch-app-btn {
+                display: none !important;
             }
-            .calculator-container { 
-                box-shadow: none !important; 
-                border: none !important; 
-                max-width: 100% !important; 
+            .calculator-container {
+                box-shadow: none !important;
+                border: none !important;
+                max-width: 100% !important;
             }
-            .header { 
-                border-bottom: 2px solid #0f172a !important; 
-                padding: 20px 0 !important;
+            .header {
+                border-bottom: 2px solid #0f172a !important;
+                padding: 16px 0 !important;
                 background: transparent !important;
             }
             .header h1 {
                 color: #0f172a !important;
                 font-size: 1.5rem !important;
             }
-            .results-section { 
-                display: block !important; 
-                border: 1px solid #94a3b8 !important; 
-                margin-top: 20px !important;
+            .sections-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 12px !important;
+            }
+            .results-section {
+                display: block !important;
+                border: 1px solid #94a3b8 !important;
+                margin-top: 18px !important;
                 background: #ffffff !important;
                 break-inside: avoid;
+            }
+            .results-dashboard {
+                grid-template-columns: 1fr !important;
             }
             .stat-card {
                 border: 1px solid #cbd5e1 !important;
@@ -578,7 +693,7 @@
                 border: 1px solid #94a3b8 !important;
             }
             .fine-print {
-                margin-top: 20px !important;
+                margin-top: 18px !important;
                 border-top: 1px solid #cbd5e1 !important;
             }
         }
@@ -590,7 +705,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h2>KDOQI Dialysis Targets</h2>
-                <button style="background:transparent;border:none;font-size:1.5rem;cursor:pointer" onclick="toggleModal('guidelinesModal')">&times;</button>
+                <button style="background:transparent;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-main)" onclick="toggleModal('guidelinesModal')">&times;</button>
             </div>
             <div class="modal-body">
                 <table class="guideline-table">
@@ -608,109 +723,213 @@
     </div>
 
     <div class="calculator-container">
-        <div class="action-bar">
-            <a href="recirculation.html" class="switch-app-btn" title="Switch to Recirculation Calculator">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/>
-                </svg>
-                <span>Recirculation</span>
-            </a>
-
-            <a href="calcium_replacement_calculator.html" class="switch-app-btn" title="Switch to Calcium Replacement Calculator">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>
-                </svg>
-                <span>Calcium Replacement</span>
-            </a>
-            
-            <button class="icon-btn" onclick="toggleModal('guidelinesModal')" title="KDOQI Guidelines">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            </button>
-            
-            <!-- PRINT BUTTON -->
-            <button class="icon-btn" id="printBtn" onclick="triggerPrint()" title="Print Summary Report">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M6 9V2h12v7"/>
-                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-                    <rect width="12" height="8" x="6" y="14"/>
-                </svg>
-            </button>
-            
-            <button class="icon-btn" id="themeBtn" title="Theme">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-            </button>
-        </div>
-
         <div class="header">
-            <h1>Residual Renal Function Calculator</h1>
-            <p>Determine the combined weekly stdKt/V from RRF and Hemodialysis</p>
+            <div class="action-bar">
+                <a href="index.html" class="switch-app-btn" title="Back to HemoSuite Home">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                    <span>HemoSuite</span>
+                </a>
+
+                <div class="nav-right">
+                    <a href="recirculation.html" class="switch-app-btn" title="Switch to Recirculation Calculator">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/>
+                        </svg>
+                        <span>Recirculation</span>
+                    </a>
+
+                    <a href="calcium_replacement_calculator.html" class="switch-app-btn" title="Switch to Calcium Replacement Calculator">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>
+                        </svg>
+                        <span>Calcium Replacement</span>
+                    </a>
+
+                    <button class="icon-btn" onclick="toggleModal('guidelinesModal')" title="KDOQI Guidelines">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </button>
+
+                    <!-- PRINT BUTTON -->
+                    <button class="icon-btn" id="printBtn" onclick="triggerPrint()" title="Print Summary Report">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9V2h12v7"/>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                            <rect width="12" height="8" x="6" y="14"/>
+                        </svg>
+                    </button>
+
+                    <button class="icon-btn" id="themeBtn" title="Theme">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="header-title-row">
+                <div>
+                    <h1>Residual Renal Function Calculator</h1>
+                    <p>Determine the combined weekly stdKt/V from RRF and Hemodialysis</p>
+                </div>
+            </div>
         </div>
 
         <div class="form-body">
             <form id="calcForm" onsubmit="calculate(event)">
-                <div class="section-group">
-                    <div class="section-header">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                        Patient Demographics
+                <div class="sections-grid">
+                    <!-- Column 1: Patient Demographics -->
+                    <div class="section-group">
+                        <div class="section-header">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            Patient Demographics
+                        </div>
+                        <div class="input-grid">
+                            <div>
+                                <label class="field-label">Gender</label>
+                                <div class="input-container">
+                                    <select id="sex"><option value="male">Male</option><option value="female">Female</option></select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="field-label">Age</label>
+                                <div class="input-container">
+                                    <input type="number" id="age" placeholder="65" step="any" required>
+                                    <div class="input-suffix">Yrs</div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="field-label">Weight</label>
+                                <div class="input-container">
+                                    <input type="number" id="weight" step="any" placeholder="70.5" required>
+                                    <div class="input-suffix">kg</div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="field-label">Height</label>
+                                <div class="input-container">
+                                    <input type="number" id="height" step="any" placeholder="170" required>
+                                    <select id="hUnit" class="unit-select"><option value="cm">cm</option><option value="in">in</option></select>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="input-grid">
-                        <div><label class="field-label">Gender</label><div class="input-container"><select id="sex"><option value="male">Male</option><option value="female">Female</option></select></div></div>
-                        <div><label class="field-label">Age</label><div class="input-container"><input type="number" id="age" placeholder="65" step="any" required><div class="input-suffix">Yrs</div></div></div>
-                        <div><label class="field-label">Weight</label><div class="input-container"><input type="number" id="weight" step="any" placeholder="70.5" required><div class="input-suffix">kg</div></div></div>
-                        <div><label class="field-label">Height</label><div class="input-container"><input type="number" id="height" step="any" placeholder="170" required><select id="hUnit" class="unit-select"><option value="cm">cm</option><option value="in">in</option></select></div></div>
+
+                    <!-- Column 2: Urine & Laboratory Data -->
+                    <div class="section-group">
+                        <div class="section-header">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h15"></path><path d="M10 3v7.53c0 .17-.06.33-.16.46L4 18.5A2 2 0 0 0 5.61 22h12.78A2 2 0 0 0 20 18.5l-5.84-7.51a.68.68 0 0 1-.16-.46V3"></path></svg>
+                            Urine &amp; Laboratory Data
+                        </div>
+                        <div class="input-grid">
+                            <div class="full-width">
+                                <label class="field-label">24-Hour Urine Volume</label>
+                                <div class="input-container">
+                                    <input type="number" id="uVol" placeholder="1200" step="any" min="0" required>
+                                    <div class="input-suffix">mL/24h</div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="field-label">Urine Urea N.</label>
+                                <div class="input-container">
+                                    <input type="number" id="uUrea" placeholder="250" step="any" min="0" required>
+                                    <div class="input-suffix">mg/dL</div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="field-label">Serum BUN</label>
+                                <div class="input-container">
+                                    <input type="number" id="sBUN" placeholder="45" step="any" min="0.01" required>
+                                    <div class="input-suffix">mg/dL</div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="field-label">Urine Creatinine</label>
+                                <div class="input-container">
+                                    <input type="number" id="uCr" placeholder="50" step="any" min="0" required>
+                                    <div class="input-suffix">mg/dL</div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="field-label">Serum Creatinine</label>
+                                <div class="input-container">
+                                    <input type="number" id="sCr" placeholder="3.71" step="any" min="0.01" required>
+                                    <div class="input-suffix">mg/dL</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Dialysis Prescription -->
+                    <div class="section-group">
+                        <div class="section-header">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+                            Dialysis Prescription
+                        </div>
+                        <div class="input-grid">
+                            <div>
+                                <label class="field-label">Weekly Frequency</label>
+                                <div class="input-container">
+                                    <select id="freq">
+                                        <option value="2" selected>2x Weekly</option>
+                                        <option value="3">3x Weekly</option>
+                                        <option value="4">4x Weekly</option>
+                                        <option value="5">5x Weekly</option>
+                                        <option value="6">6x Weekly</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="field-label">spKt/V or StdKt/V</label>
+                                <div class="input-container">
+                                    <input type="number" id="labWeeklyStd" placeholder="2.0" step="any" required>
+                                    <div class="input-suffix">Lab Val</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rx-note">
+                            <strong>KDOQI Reference:</strong> Non-thrice weekly HD targets weekly <strong>stdKt/V &ge; 2.3</strong> (min 2.1). Thrice-weekly HD targets session <strong>spKt/V &ge; 1.4</strong> (min 1.2).
+                        </div>
                     </div>
                 </div>
 
-                <div class="section-group">
-                    <div class="section-header">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h15"></path><path d="M10 3v7.53c0 .17-.06.33-.16.46L4 18.5A2 2 0 0 0 5.61 22h12.78A2 2 0 0 0 20 18.5l-5.84-7.51a.68.68 0 0 1-.16-.46V3"></path></svg>
-                        Urine & Laboratory Data
-                    </div>
-                    <div class="input-grid">
-                        <div class="full-width"><label class="field-label">24-Hour Urine Volume</label><div class="input-container"><input type="number" id="uVol" placeholder="1200" step="any" min="0" required><div class="input-suffix">mL/24h</div></div></div>
-                        <div><label class="field-label">Urine Urea N.</label><div class="input-container"><input type="number" id="uUrea" placeholder="250" step="any" min="0" required><div class="input-suffix">mg/dL</div></div></div>
-                        <div><label class="field-label">Serum BUN</label><div class="input-container"><input type="number" id="sBUN" placeholder="45" step="any" min="0.01" required><div class="input-suffix">mg/dL</div></div></div>
-                        <div><label class="field-label">Urine Creatinine</label><div class="input-container"><input type="number" id="uCr" placeholder="50" step="any" min="0" required><div class="input-suffix">mg/dL</div></div></div>
-                        <div><label class="field-label">Serum Creatinine</label><div class="input-container"><input type="number" id="sCr" placeholder="3.71" step="any" min="0.01" required><div class="input-suffix">mg/dL</div></div></div>
-                    </div>
+                <div class="submit-row">
+                    <button type="submit" class="calculate-btn">Calculate Combined Weekly KtV</button>
                 </div>
-
-                <div class="section-group">
-                    <div class="section-header">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
-                        Dialysis Prescription
-                    </div>
-                    <div class="input-grid">
-                        <div><label class="field-label">Weekly Frequency</label><div class="input-container"><select id="freq"><option value="2" selected>2x Weekly</option><option value="3">3x Weekly</option><option value="4">4x Weekly</option><option value="5">5x Weekly</option><option value="6">6x Weekly</option></select></div></div>
-                        <div><label class="field-label">spKt/V or StdKt/V</label><div class="input-container"><input type="number" id="labWeeklyStd" placeholder="2.0" step="any" required><div class="input-suffix">Lab Val</div></div></div>
-                    </div>
-                </div>
-
-                <button type="submit" class="calculate-btn">Calculate Combined Weekly KtV</button>
             </form>
 
             <div id="results" class="results-section">
-                <div class="results-header"><div class="score-hero"><span id="resTotal" class="score-value">--</span><span class="score-label">Total Weekly stdKt/V</span></div></div>
-                <div class="stats-grid">
-                    <div class="stat-card"><span>Mean Res. GFR</span><span id="resMeanGfr">--</span></div>
-                    <div class="stat-card"><span>Urea Clear. (Kru)</span><span id="resKru">--</span></div>
-                    <div class="stat-card"><span>Creat. Clear. (Krc)</span><span id="resKrc">--</span></div>
-                    <div class="stat-card"><span>Volume (Watson)</span><span id="resV">--</span></div>
-                    <div class="stat-card"><span>Weekly Renal stdKt/V</span><span id="resRenalKtV">--</span></div>
-                    <div class="stat-card"><span>Weekly Dialytic stdKt/V</span><span id="resDktv">--</span></div>
-                </div>
-                <div id="badge" class="target-indicator">Evaluating...</div>
-
-                <div class="ai-assistant-container">
-                    <div class="ai-header"><h3>✨ AI Clinical Assistant</h3></div>
-                    <div class="ai-body">
-                        <div class="ai-nav">
-                            <button class="ai-nav-btn active" onclick="switchAITab('note')">Draft Clinical Note</button>
-                            <button class="ai-nav-btn" onclick="switchAITab('patient')">Explain to Patient</button>
+                <div class="results-dashboard">
+                    <!-- Left: Score & Kinetic Breakdown -->
+                    <div class="metrics-panel">
+                        <div class="results-header">
+                            <div class="score-hero">
+                                <span id="resTotal" class="score-value">--</span>
+                                <span class="score-label">Total Weekly stdKt/V</span>
+                            </div>
                         </div>
-                        <div class="ai-content-wrapper" style="position: relative;">
-                            <button class="ai-copy-btn" id="copyBtn" onclick="copyAIText()">Copy Note</button>
-                            <div id="aiOutput" class="ai-content">Clinical insights will appear here...</div>
+                        <div id="badge" class="target-indicator">Evaluating...</div>
+                        <div class="stats-grid">
+                            <div class="stat-card"><span>Mean Res. GFR</span><span id="resMeanGfr">--</span></div>
+                            <div class="stat-card"><span>Urea Clear. (Kru)</span><span id="resKru">--</span></div>
+                            <div class="stat-card"><span>Creat. Clear. (Krc)</span><span id="resKrc">--</span></div>
+                            <div class="stat-card"><span>Volume (Watson)</span><span id="resV">--</span></div>
+                            <div class="stat-card"><span>Weekly Renal stdKt/V</span><span id="resRenalKtV">--</span></div>
+                            <div class="stat-card"><span>Weekly Dialytic stdKt/V</span><span id="resDktv">--</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Right: AI Clinical Assistant -->
+                    <div class="ai-assistant-container">
+                        <div class="ai-header"><h3>✨ AI Clinical Assistant</h3></div>
+                        <div class="ai-body">
+                            <div class="ai-nav">
+                                <button class="ai-nav-btn active" onclick="switchAITab('note')">Draft Clinical Note</button>
+                                <button class="ai-nav-btn" onclick="switchAITab('patient')">Explain to Patient</button>
+                            </div>
+                            <div class="ai-content-wrapper" style="position: relative;">
+                                <button class="ai-copy-btn" id="copyBtn" onclick="copyAIText()">Copy Note</button>
+                                <div id="aiOutput" class="ai-content">Clinical insights will appear here...</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -718,7 +937,7 @@
 
             <footer class="fine-print">
                 <p><strong>CLINICAL DECISION SUPPORT NOTICE:</strong> This professional tool estimates dialysis adequacy based on KDOQI Guidelines using standard Kt/V (stdKt/V). Calculations are for informational purposes only and must be verified by a clinician. AI-generated clinical notes and explanations are supportive materials and should not replace professional medical judgment or be the sole basis for adjusting patient treatment.</p>
-                <p style="margin-top: 10px; color: var(--text-muted);">&copy; 2026 William Jarad Raney, MD. All Rights Reserved.</p>
+                <p style="margin-top: 8px; color: var(--text-muted);">&copy; 2026 William Jarad Raney, MD. All Rights Reserved.</p>
             </footer>
         </div>
     </div>
@@ -760,28 +979,28 @@
         }
 
         async function getGeminiInsight(prompt, retries = 5, delay = 1000) {
-            const url = `/api/gemini`; 
-            
+            const url = `/api/gemini`;
+
             for (let i = 0; i < retries; i++) {
                 try {
                     const response = await fetch(url, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ prompt: prompt }) 
+                        body: JSON.stringify({ prompt: prompt })
                     });
-                    
+
                     if (response.ok) {
                         const data = await response.json();
                         return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response from AI.";
                     }
-                    
+
                     if ((response.status === 503 || response.status === 429) && i < retries - 1) {
                         console.warn(`Attempt ${i + 1} failed. Server busy. Retrying in ${delay}ms...`);
                         await new Promise(resolve => setTimeout(resolve, delay));
                         delay *= 2;
                         continue;
                     }
-                    
+
                     const errorData = await response.json().catch(() => ({}));
                     console.error("Server Error:", response.status, errorData);
                     return `Error: AI service is currently overloaded. Please try again in a few minutes.`;
@@ -854,7 +1073,7 @@
             const weight = parseFloat(document.getElementById('weight').value);
             let height = parseFloat(document.getElementById('height').value);
             if(document.getElementById('hUnit').value === 'in') height *= 2.54;
-            
+
             const uVol = parseFloat(document.getElementById('uVol').value);
             const uUrea = parseFloat(document.getElementById('uUrea').value);
             const sBUN = parseFloat(document.getElementById('sBUN').value);
@@ -881,10 +1100,10 @@
             document.getElementById('resTotal').textContent = totalKtV.toFixed(2);
 
             const badge = document.getElementById('badge');
-            
+
             if (freq === 3) {
                 badge.textContent = `Thrice Weekly (Target spKt/V ≥ 1.4/session)`;
-                badge.style.backgroundColor = 'rgba(79, 70, 229, 0.1)'; 
+                badge.style.backgroundColor = 'rgba(79, 70, 229, 0.12)';
                 badge.style.color = '#4f46e5';
             } else {
                 let target = 2.3;
@@ -892,15 +1111,15 @@
 
                 if (totalKtV >= target) {
                     badge.textContent = `Adequate (Target stdKt/V ≥ ${target})`;
-                    badge.style.backgroundColor = 'rgba(16, 185, 129, 0.1)'; 
+                    badge.style.backgroundColor = 'rgba(16, 185, 129, 0.12)';
                     badge.style.color = '#10b981';
                 } else if (totalKtV >= min) {
                     badge.textContent = `Marginal (Min ≥ ${min}, Target ${target})`;
-                    badge.style.backgroundColor = 'rgba(245, 158, 11, 0.1)'; 
+                    badge.style.backgroundColor = 'rgba(245, 158, 11, 0.12)';
                     badge.style.color = '#f59e0b';
                 } else {
                     badge.textContent = `Inadequate (Below stdKt/V ${min})`;
-                    badge.style.backgroundColor = 'rgba(239, 68, 68, 0.1)'; 
+                    badge.style.backgroundColor = 'rgba(239, 68, 68, 0.12)';
                     badge.style.color = '#ef4444';
                 }
             }
