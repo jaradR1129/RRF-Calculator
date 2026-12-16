@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HemoSuite | Hemodialysis Clinical Calculators</title>
+  <style>
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-shell: #ffffff;
+      --bg-header: linear-gradient(180deg, #f8f9fe 0%, #f2f4fc 100%);
+      --bg-card: #ffffff;
+      --bg-card-hover: #fafbff;
+      --bg-icon: #eef2ff;
+      --bg-icon-hover: #4f46e5;
+      --bg-pill: #f1f5f9;
+      --border-subtle: #e2e8f0;
+      --border-hover: #818cf8;
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --shadow-shell: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 4px 14px -2px rgba(15, 23, 42, 0.04);
+      --shadow-card-hover: 0 14px 28px -6px rgba(79, 70, 229, 0.14);
+    }
+
+    body.dark {
+      --bg-page: #0b1120;
+      --bg-shell: #111827;
+      --bg-header: linear-gradient(180deg, #161f33 0%, #111827 100%);
+      --bg-card: #1e293b;
+      --bg-card-hover: #243147;
+      --bg-icon: rgba(99, 102, 241, 0.16);
+      --bg-icon-hover: #6366f1;
+      --bg-pill: #0f172a;
+      --border-subtle: #2d3a4f;
+      --border-hover: #6366f1;
+      --primary: #818cf8;
+      --primary-dark: #a5b4fc;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --shadow-shell: 0 14px 34px -10px rgba(0, 0, 0, 0.45);
+      --shadow-card: 0 4px 14px -2px rgba(0, 0, 0, 0.25);
+      --shadow-card-hover: 0 14px 28px -6px rgba(99, 102, 241, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 28px 16px 48px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 920px;
+      background: var(--bg-shell);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      box-shadow: var(--shadow-shell);
+      overflow: hidden;
+    }
+
+    .hero-header {
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 26px 32px 32px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .theme-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 640px;
+    }
+
+    .main-content {
+      padding: 30px 32px 26px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .tool-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .tool-card:focus-visible {
+      outline: 3px solid var(--border-hover);
+      outline-offset: 2px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .icon-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: var(--bg-icon);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .tool-card:hover .icon-box {
+      background: var(--bg-icon-hover);
+      color: #ffffff;
+      transform: scale(1.04);
+    }
+
+    .icon-box svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .category-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-subtle);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      font-size: 1.22rem;
+      font-weight: 750;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .card-cta svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s ease;
+    }
+
+    .tool-card:hover .card-cta svg {
+      transform: translateX(4px);
+    }
+
+    .app-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 20px 32px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      line-height: 1.5;
+    }
+
+    .footer-copy {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 14px 10px 32px;
+      }
+      .hero-header,
+      .main-content,
+      .app-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-header">
+      <div class="top-bar">
+        <div class="brand-badge">
+          <span class="brand-dot"></span>
+          <span>HemoSuite · Clinical Toolbox</span>
+        </div>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+      <h1 class="hero-title">HemoSuite</h1>
+      <p class="hero-subtitle">Point-of-care nephrology calculators for hemodialysis adequacy, vascular access performance, mineral metabolism, and shared decision-making.</p>
+    </header>
+
+    <main class="main-content">
+      <div class="section-label">
+        <span>Select a Clinical Calculator</span>
+      </div>
+
+      <div class="tool-grid">
+        <!-- 1. Residual Renal Function Calculator -->
+        <a href="rrf.html" class="tool-card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box" aria-hidden="true">
+                <!-- Custom Icon: Kidney Silhouette + Clearance Bars -->
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15.5 6.5C10.2 6.5 6.5 10.6 6.5 16.5C6.5 22.8 10.3 29.5 15.6 29.5C18.5 29.5 20.1 27.6 19.8 25.1C19.5 22.8 17.3 21.8 17.3 18.2C17.3 14.6 19.6 13.5 19.8 11.1C20.1 8.5 18.3 6.5 15.5 6.5Z"/>
+                  <path d="M17.5 16.5H22.5"/>
+                  <path d="M17.5 20H21.5"/>
+                  <rect x="24" y="20" width="2.6" height="8.5" rx="1.3" fill="currentColor" stroke="none"/>
+                  <rect x="28.5" y="14" width="2.6" height="14.5" rx="1.3" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+              <span class="category-tag">Adequacy · stdKt/V</span>
+            </div>
+            <h2 class="card-title">Residual Renal Function</h2>
+            <p class="card-desc">Calculate native kidney urea/creatinine clearance ($K_{ru}$) and combined weekly $\text{stdKt/V}$ from 24-hour urine and hemodialysis kinetics.</p>
+          </div>
+          <div class="card-cta">
+            <span>Open Calculator</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 10h12M11 5l5 5-5 5"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- 2. Recirculation Calculator -->
+        <a href="recirculation.html" class="tool-card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box" aria-hidden="true">
+                <!-- Custom Icon: Vascular Access Loop with Short-Circuit Recirculation Arc -->
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 12H24C27.866 12 31 15.134 31 19C31 22.866 27.866 26 24 26H6"/>
+                  <path d="M10 8.5L6 12L10 15.5"/>
+                  <path d="M21 22.5L25 26L21 29.5"/>
+                  <path d="M18 12C15.5 14.5 15.5 23.5 18 26" stroke-dasharray="2.5 2.5"/>
+                  <circle cx="13" cy="12" r="2" fill="currentColor" stroke="none"/>
+                  <circle cx="13" cy="26" r="2" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+              <span class="category-tag">Vascular Access</span>
+            </div>
+            <h2 class="card-title">Recirculation Calculator</h2>
+            <p class="card-desc">Evaluate AV fistula and graft access recirculation percentage using systemic ($S$), arterial ($A$), and venous ($V$) BUN sampling.</p>
+          </div>
+          <div class="card-cta">
+            <span>Open Calculator</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 10h12M11 5l5 5-5 5"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- 3. Calcium Replacement Calculator -->
+        <a href="calcium_replacement_calculator.html" class="tool-card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box" aria-hidden="true">
+                <!-- Custom Icon: Ion Hexagon + Upward Titration Curve -->
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="18,4.5 29.5,11.2 29.5,24.8 18,31.5 6.5,24.8 6.5,11.2"/>
+                  <path d="M11.5 22.5L16.5 17.5L20 20.5L25.5 13.5"/>
+                  <path d="M21.5 13.5H25.5V17.5"/>
+                  <circle cx="12.5" cy="13" r="1.6" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+              <span class="category-tag">Post-PTX · Electrolytes</span>
+            </div>
+            <h2 class="card-title">Calcium Replacement</h2>
+            <p class="card-desc">Protocol-driven IV calcium gluconate, elemental oral calcium, and calcitriol titration for ESRD patients post-parathyroidectomy.</p>
+          </div>
+          <div class="card-cta">
+            <span>Open Calculator</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 10h12M11 5l5 5-5 5"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- 4. Dialysis Mortality Risk Calculator -->
+        <a href="hdmortality.html" class="tool-card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box" aria-hidden="true">
+                <!-- Custom Icon: Risk Gauge + Clinical Pulse Line -->
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6.5 22A11.5 11.5 0 0 1 29.5 22"/>
+                  <path d="M18 22L23.5 15.5"/>
+                  <circle cx="18" cy="22" r="2.2" fill="currentColor" stroke="none"/>
+                  <path d="M7 27.5H12.5L15 24.5L18.5 30L21.5 26H29"/>
+                </svg>
+              </div>
+              <span class="category-tag">Prognosis · ERBP</span>
+            </div>
+            <h2 class="card-title">Dialysis Mortality Risk</h2>
+            <p class="card-desc">Integrated ERBP older-adult risk framework combining KFRE, 5-year pre-ESKD Bansal mortality, and post-dialysis REIN scoring.</p>
+          </div>
+          <div class="card-cta">
+            <span>Open Calculator</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 10h12M11 5l5 5-5 5"/>
+            </svg>
+          </div>
+        </a>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p><strong>Clinical Decision Support Disclaimer:</strong> Designed for licensed healthcare professionals as an educational and point-of-care reference tool. Calculations do not replace individualized clinical judgment.</p>
+      <p class="footer-copy">© 2026 William Jarad Raney, MD · rrfcalculator.com</p>
+    </footer>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark', isDark);
+      themeIcon.innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+    }
+
+    const savedTheme = localStorage.getItem('hemosuite-theme') === 'dark';
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const nextDark = !document.body.classList.contains('dark');
+      localStorage.setItem('hemosuite-theme', nextDark ? 'dark' : 'light');
+      applyTheme(nextDark);
+    });
+  </script>
+</body>
+</html>
