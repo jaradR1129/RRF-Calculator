@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERBP Mortality Risk Calculator — Bansal &amp; REIN Combined Tool</title>
+  <style>
+    :root {
+      --bg-alabaster: #f8f7f4;
+      --surface-white: #ffffff;
+      --surface-tint: #f3f1ec;
+      --surface-indigo-soft: #eef2ff;
+      --header-plum: #1e1b4b;
+      --header-indigo: #312e81;
+      --accent-cobalt: #4338ca;
+      --accent-cobalt-hover: #3730a3;
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --border-stone: #e4e2dd;
+      --border-strong: #d4d1c9;
+
+      /* Semantic Risk Tokens */
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #065f46;
+      --emerald-solid: #059669;
+
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+      --amber-solid: #d97706;
+
+      --crimson-bg: #fff1f2;
+      --crimson-border: #fecdd3;
+      --crimson-text: #9f1239;
+      --crimson-solid: #be123c;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 2px 10px rgba(30, 27, 75, 0.05), 0 1px 2px rgba(24, 24, 27, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-alabaster);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Header Banner */
+    .app-header {
+      background: linear-gradient(135deg, var(--header-plum) 0%, var(--header-indigo) 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(30, 27, 75, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(199, 210, 254, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #c7d2fe;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .brand-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(165, 180, 252, 0.2);
+      color: #e0e7ff;
+      border: 1px solid rgba(165, 180, 252, 0.35);
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: #c7d2fe;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preset-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a5b4fc;
+      margin-right: 2px;
+    }
+
+    .btn-header {
+      appearance: none;
+      border: 1px solid rgba(199, 210, 254, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f5f3ff;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-header.btn-reset:hover {
+      background: rgba(190, 18, 60, 0.35);
+      border-color: #fda4af;
+    }
+
+    /* Main Split Workspace (Desktop: Sticky Decision Dashboard Left, Inputs Right) */
+    .workspace {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 22px 20px 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .workspace {
+        grid-template-columns: 440px 1fr;
+      }
+      .dashboard-column {
+        position: sticky;
+        top: 82px;
+      }
+    }
+
+    @media (min-width: 1220px) {
+      .workspace {
+        grid-template-columns: 475px 1fr;
+      }
+    }
+
+    .dashboard-column, .inputs-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Card Containers */
+    .card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border-stone);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fcfbf9;
+    }
+
+    .card-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent-cobalt);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--header-plum);
+    }
+
+    .card-meta {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Executive Risk Gauges Grid */
+    .gauges-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .gauges-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .gauge-card {
+      background: var(--surface-white);
+      border: 2px solid var(--border-stone);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .gauge-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .gauge-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--header-plum);
+    }
+
+    .tier-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tier-low {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .tier-mod {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .tier-high {
+      background: var(--crimson-bg);
+      color: var(--crimson-text);
+      border: 1px solid var(--crimson-border);
+    }
+
+    .gauge-score-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 4px 0 8px;
+    }
+
+    .gauge-score-num {
+      font-family: var(--font-mono);
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .gauge-score-max {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .gauge-metric-box {
+      padding-top: 8px;
+      border-top: 1px solid var(--border-stone);
+    }
+
+    .gauge-metric-caption {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .gauge-metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    /* Clinical Interpretation Synthesis Panel */
+    .synthesis-header {
+      background: var(--header-plum);
+      color: #ffffff;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .synthesis-title {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .overall-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .headline-callout {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-stone);
+    }
+
+    .headline-callout.callout-low {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+    }
+
+    .headline-callout.callout-mod {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .headline-callout.callout-high {
+      background: var(--crimson-bg);
+      border-color: var(--crimson-border);
+    }
+
+    .headline-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0 0 4px;
+    }
+
+    .headline-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .guidance-pillar {
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-stone);
+      border-left: 4px solid var(--accent-cobalt);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+
+    .guidance-pillar.pillar-rein {
+      border-left-color: var(--header-plum);
+    }
+
+    .guidance-pillar.pillar-action {
+      border-left-color: var(--emerald-solid);
+    }
+
+    .pillar-heading {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--header-plum);
+      margin: 0 0 4px;
+    }
+
+    .pillar-body {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .drivers-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .drivers-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .driver-chip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-tint);
+      color: var(--text-primary);
+      border: 1px solid var(--border-stone);
+    }
+
+    .driver-chip.driver-severe {
+      background: var(--crimson-bg);
+      color: var(--crimson-text);
+      border-color: var(--crimson-border);
+    }
+
+    .btn-copy-ehr {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: var(--accent-cobalt);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(67, 56, 202, 0.25);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-copy-ehr:hover {
+      background: var(--accent-cobalt-hover);
+    }
+
+    .btn-copy-ehr.copied {
+      background: var(--emerald-solid);
+    }
+
+    /* Form Controls & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .field-box {
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .field-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+    }
+
+    .field-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .pts-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pt-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .pt-bansal {
+      background: var(--surface-indigo-soft);
+      color: var(--accent-cobalt);
+      border: 1px solid #c7d2fe;
+    }
+
+    .pt-rein {
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 1px solid #e9d5ff;
+    }
+
+    .pt-inactive {
+      opacity: 0.45;
+    }
+
+    .age-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .num-input {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--surface-white);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .num-input:focus {
+      border-color: var(--accent-cobalt);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.15);
+    }
+
+    .age-num {
+      width: 74px;
+      flex-shrink: 0;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-strong);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-cobalt);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-strong);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-cobalt);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    }
+
+    .input-with-unit {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .unit-tag {
+      position: absolute;
+      right: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .unit-toggle-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-white);
+      color: var(--accent-cobalt);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .unit-toggle-btn:hover {
+      background: var(--surface-indigo-soft);
+      border-color: var(--accent-cobalt);
+    }
+
+    /* Segmented Pill Radio Buttons */
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .seg-group-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .seg-group-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-white);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--accent-cobalt);
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active-cobalt {
+      background: var(--accent-cobalt);
+      border-color: var(--accent-cobalt);
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(67, 56, 202, 0.25);
+    }
+
+    .seg-btn.active-amber {
+      background: var(--amber-solid);
+      border-color: var(--amber-solid);
+      color: #ffffff;
+    }
+
+    .seg-btn.active-crimson {
+      background: var(--crimson-solid);
+      border-color: var(--crimson-solid);
+      color: #ffffff;
+    }
+
+    /* Comorbidity Toggle Cards */
+    .check-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .check-card:hover {
+      border-color: var(--accent-cobalt);
+    }
+
+    .check-card.checked {
+      background: var(--surface-indigo-soft);
+      border-color: #a5b4fc;
+    }
+
+    .check-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .check-desc {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .check-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .check-input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent-cobalt);
+      cursor: pointer;
+    }
+
+    /* Collapsible Reference & Breakdown Drawer */
+    details.audit-drawer {
+      background: var(--surface-white);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    details.audit-drawer summary {
+      padding: 13px 18px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--header-plum);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fcfbf9;
+    }
+
+    details.audit-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .audit-content {
+      padding: 16px 18px;
+      border-top: 1px solid var(--border-stone);
+    }
+
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+    }
+
+    .audit-table th {
+      text-align: left;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .audit-table th.num, .audit-table td.num {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    .audit-table td {
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border-stone);
+      color: var(--text-secondary);
+    }
+
+    .audit-table tr.total-row td {
+      font-weight: 800;
+      color: var(--header-plum);
+      background: var(--bg-alabaster);
+      border-top: 2px solid var(--border-strong);
+      border-bottom: none;
+      padding: 8px 4px;
+    }
+
+    .ref-notes {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-alabaster);
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .ref-notes p {
+      margin: 0 0 6px;
+    }
+
+    .ref-notes p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer Evidence & Clinical Decision Support Notice */
+    .app-footer {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 20px 44px;
+    }
+
+    .footer-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .footer-evidence {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border-stone);
+    }
+
+    .footer-evidence-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .footer-evidence-title {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--header-plum);
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .evidence-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .evidence-item {
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-stone);
+      border-top: 3px solid var(--accent-cobalt);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+    }
+
+    .evidence-item.ev-rein {
+      border-top-color: var(--header-plum);
+    }
+
+    .evidence-item.ev-erbp {
+      border-top-color: var(--emerald-solid);
+    }
+
+    .evidence-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--header-plum);
+      margin-bottom: 6px;
+    }
+
+    .evidence-text {
+      margin: 0;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .footer-disclaimer-wrap {
+      background: #fcfbf9;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .disclaimer-text {
+      margin: 0;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .disclaimer-text strong {
+      color: var(--header-plum);
+      letter-spacing: 0.02em;
+    }
+
+    .copyright-line {
+      margin: 2px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-stone);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Distinct Deep Plum-Indigo Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">ERBP Competing Mortality Risk Calculator</h1>
+            <span class="brand-tag">Bansal + REIN</span>
+          </div>
+          <p class="brand-subtitle">Older Adults (&ge;65 yrs) with Advanced CKD Stages 3b&ndash;5 / ESKD Decision Support</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="preset-label">Clinical Cases:</span>
+        <button type="button" class="btn-header" onclick="applyPreset('robust')">72yo Robust CKD 4</button>
+        <button type="button" class="btn-header" onclick="applyPreset('comorbid')">79yo High Comorbidity</button>
+        <button type="button" class="btn-header" onclick="applyPreset('frail')">87yo Frail Stage 5</button>
+        <button type="button" class="btn-header btn-reset" onclick="resetDefaults()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          Reset Defaults
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Two-Column Split Workspace: Sticky Decision Dashboard (Left) + Scannable Inputs (Right) -->
+  <main class="workspace">
+
+    <!-- LEFT COLUMN: Sticky Clinical Decision & Risk Dashboard -->
+    <aside class="dashboard-column">
+
+      <!-- Side-by-Side Live Risk Meters -->
+      <div class="gauges-grid">
+        <!-- Bansal Gauge -->
+        <div id="bansalGaugeCard" class="gauge-card">
+          <div class="gauge-top">
+            <span class="gauge-label">Bansal Score</span>
+            <span id="bansalTierPill" class="tier-pill tier-low">Lower Risk</span>
+          </div>
+          <div class="gauge-score-row">
+            <span id="bansalScoreVal" class="gauge-score-num">4</span>
+            <span class="gauge-score-max">/ 15 pts</span>
+          </div>
+          <div class="gauge-metric-box">
+            <div class="gauge-metric-caption">5-Yr Pre-ESKD Death Risk</div>
+            <div id="bansalRiskVal" class="gauge-metric-value">16.4%</div>
+          </div>
+          <div class="meter-track">
+            <div id="bansalMeterFill" class="meter-fill" style="width: 27%;"></div>
+          </div>
+        </div>
+
+        <!-- REIN Gauge -->
+        <div id="reinGaugeCard" class="gauge-card">
+          <div class="gauge-top">
+            <span class="gauge-label">REIN Score</span>
+            <span id="reinTierPill" class="tier-pill tier-low">Low Risk</span>
+          </div>
+          <div class="gauge-score-row">
+            <span id="reinScoreVal" class="gauge-score-num">3</span>
+            <span class="gauge-score-max">/ 28 pts</span>
+          </div>
+          <div class="gauge-metric-box">
+            <div class="gauge-metric-caption">3-Mo / 6-Mo Post-RRT Death</div>
+            <div id="reinRiskVal" class="gauge-metric-value">~8–12% / ~14–18%</div>
+          </div>
+          <div class="meter-track">
+            <div id="reinMeterFill" class="meter-fill" style="width: 12%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Structured ERBP Clinical Interpretation Box -->
+      <section class="card">
+        <div class="synthesis-header">
+          <h2 class="synthesis-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            ERBP Clinical Interpretation
+          </h2>
+          <span id="overallStatusBadge" class="overall-badge">Favorable Outlook</span>
+        </div>
+
+        <div class="card-body">
+          <!-- 1. Overall Clinical Trajectory & KFRE Integration -->
+          <div id="headlineCallout" class="headline-callout callout-low">
+            <h3 id="headlineTitle" class="headline-title"></h3>
+            <p id="headlineDesc" class="headline-desc"></p>
+          </div>
+
+          <!-- 2. Pre-ESKD Planning (Bansal + Frailty) -->
+          <div class="guidance-pillar">
+            <h4 class="pillar-heading">1. Pre-ESKD Planning (Bansal vs. Your KFRE Result)</h4>
+            <p id="pillarPreEskd" class="pillar-body"></p>
+          </div>
+
+          <!-- 3. Dialysis Initiation vs CKM (REIN) -->
+          <div class="guidance-pillar pillar-rein">
+            <h4 class="pillar-heading">2. Dialysis Initiation vs. Conservative Care (REIN)</h4>
+            <p id="pillarDialysis" class="pillar-body"></p>
+          </div>
+
+          <!-- 4. Concrete Action Plan -->
+          <div class="guidance-pillar pillar-action">
+            <h4 class="pillar-heading">3. Recommended Next Steps</h4>
+            <p id="pillarActions" class="pillar-body"></p>
+          </div>
+
+          <!-- Active Risk Drivers -->
+          <div>
+            <div class="drivers-label">Active Mortality Risk Contributors</div>
+            <div id="driversContainer" class="drivers-wrap"></div>
+          </div>
+
+          <!-- One-Click Epic / EHR Documentation Copy -->
+          <button type="button" id="copyEhrBtn" class="btn-copy-ehr" onclick="copyEhrNote()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copyEhrText">Copy EHR Note</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Collapsible Point-by-Point Breakdown Drawer -->
+      <details class="audit-drawer">
+        <summary>
+          <span>Point-by-Point Score Breakdown</span>
+          <span>&#9662;</span>
+        </summary>
+        <div class="audit-content">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Clinical Parameter</th>
+                <th class="num">Bansal Pts</th>
+                <th class="num">REIN Pts</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody"></tbody>
+          </table>
+        </div>
+      </details>
+
+    </aside>
+
+    <!-- RIGHT COLUMN: 3 Compact, Scannable Input Cards -->
+    <div class="inputs-column">
+
+      <!-- CARD 1: Shared Core Parameters -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-header-left">
+            <span class="step-badge">1</span>
+            <h2 class="card-title">Shared Core Parameters</h2>
+          </div>
+          <span class="card-meta">Auto-synced across Bansal &amp; REIN</span>
+        </div>
+
+        <div class="card-body">
+          <!-- Age & Sex -->
+          <div class="grid-2">
+            <!-- Age -->
+            <div class="field-box">
+              <div class="field-header">
+                <label class="field-label" for="ageInput">Age (Years)</label>
+                <div class="pts-badges">
+                  <span id="badgeAgeB" class="pt-badge pt-bansal">B: +2</span>
+                  <span id="badgeAgeR" class="pt-badge pt-rein">R: +0</span>
+                </div>
+              </div>
+              <div class="age-row">
+                <input type="number" id="ageInput" class="num-input age-num" min="65" max="105" value="76" oninput="handleAgeChange('input')" />
+                <input type="range" id="ageSlider" min="65" max="105" value="76" oninput="handleAgeChange('slider')" />
+              </div>
+              <div id="ageHelper" class="field-sub">ERBP cohort: &ge;65 yrs (REIN adds points at &ge;85 yrs).</div>
+            </div>
+
+            <!-- Sex -->
+            <div class="field-box">
+              <div class="field-header">
+                <span class="field-label">Biological Sex</span>
+                <div class="pts-badges">
+                  <span id="badgeSexB" class="pt-badge pt-bansal">B: +0</span>
+                  <span id="badgeSexR" class="pt-badge pt-rein">R: +0</span>
+                </div>
+              </div>
+              <div class="seg-group">
+                <button type="button" id="btnSexFemale" class="seg-btn" onclick="setSex('female')">Female (0)</button>
+                <button type="button" id="btnSexMale" class="seg-btn" onclick="setSex('male')">Male (+1 / +1)</button>
+              </div>
+              <div class="field-sub">Male sex contributes +1 pt to both Bansal and REIN.</div>
+            </div>
+          </div>
+
+          <!-- eGFR, UACR, Serum Albumin -->
+          <div class="grid-3">
+            <!-- eGFR -->
+            <div class="field-box">
+              <div class="field-header">
+                <label class="field-label" for="egfrInput">eGFR</label>
+                <span id="badgeEgfrB" class="pt-badge pt-bansal">B: +2</span>
+              </div>
+              <div class="input-with-unit">
+                <input type="number" id="egfrInput" class="num-input" min="2" max="120" step="1" value="24" oninput="recalculate()" />
+                <span class="unit-tag">mL/min</span>
+              </div>
+              <div id="egfrHelper" class="field-sub">CKD Stage 4 (15&ndash;29)</div>
+            </div>
+
+            <!-- UACR -->
+            <div class="field-box">
+              <div class="field-header">
+                <label class="field-label" for="uacrInput">UACR</label>
+                <span id="badgeUacrB" class="pt-badge pt-bansal">B: +2</span>
+              </div>
+              <div class="input-with-unit">
+                <input type="number" id="uacrInput" class="num-input" min="0" max="10000" step="1" value="140" oninput="recalculate()" />
+                <span class="unit-tag">mg/g</span>
+              </div>
+              <div id="uacrHelper" class="field-sub">&gt;30 mg/g (+2 pts in Bansal)</div>
+            </div>
+
+            <!-- Serum Albumin -->
+            <div class="field-box">
+              <div class="field-header">
+                <label class="field-label" for="albuminInput">Serum Albumin</label>
+                <span id="badgeAlbR" class="pt-badge pt-rein">R: +0</span>
+              </div>
+              <div class="input-with-unit">
+                <input type="number" id="albuminInput" class="num-input" min="0.5" max="65" step="0.1" value="3.6" oninput="recalculate()" />
+                <button type="button" id="albUnitBtn" class="unit-toggle-btn" onclick="toggleAlbuminUnit()" title="Toggle between g/dL and g/L">g/dL</button>
+              </div>
+              <div id="albHelper" class="field-sub">= 36 g/L (Normal &ge;3.5 g/dL)</div>
+            </div>
+          </div>
+
+          <!-- Congestive Heart Failure NYHA Class -->
+          <div class="field-box">
+            <div class="field-header">
+              <span class="field-label">Congestive Heart Failure (NYHA Class)</span>
+              <div class="pts-badges">
+                <span id="badgeChfB" class="pt-badge pt-bansal">B: +0</span>
+                <span id="badgeChfR" class="pt-badge pt-rein">R: +0</span>
+              </div>
+            </div>
+            <div class="seg-group-3">
+              <button type="button" id="btnChfNone" class="seg-btn" onclick="setChf('none')">No Heart Failure (0)</button>
+              <button type="button" id="btnChf12" class="seg-btn" onclick="setChf('nyha12')">NYHA Stage I&ndash;II (B+1, R+2)</button>
+              <button type="button" id="btnChf34" class="seg-btn" onclick="setChf('nyha34')">NYHA Stage III&ndash;IV (B+1, R+4)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD 2: Bansal-Specific Predictors -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-header-left">
+            <span class="step-badge">2</span>
+            <h2 class="card-title">Bansal-Specific Predictors (5-Yr Pre-ESKD Death)</h2>
+          </div>
+          <span class="card-meta">Bansal et al., CJASN 2015</span>
+        </div>
+
+        <div class="card-body">
+          <div class="grid-2">
+            <!-- Race (Original 2015 Bansal Equation Term) -->
+            <div class="field-box">
+              <div class="field-header">
+                <span class="field-label">Race (2015 Bansal Term)</span>
+                <span id="badgeRaceB" class="pt-badge pt-bansal">B: +1</span>
+              </div>
+              <div class="seg-group">
+                <button type="button" id="btnRaceBlack" class="seg-btn" onclick="setRace('black')">Black / Afr. Am. (0)</button>
+                <button type="button" id="btnRaceNonBlack" class="seg-btn" onclick="setRace('nonblack')">White / Non-Black (+1)</button>
+              </div>
+              <div class="field-sub">Reflects lower all-cause mortality hazard observed in Black CKD cohort.</div>
+            </div>
+
+            <!-- Smoking Status -->
+            <div class="field-box">
+              <div class="field-header">
+                <span class="field-label">Smoking Status</span>
+                <span id="badgeSmokeB" class="pt-badge pt-bansal">B: +0</span>
+              </div>
+              <div class="seg-group-3">
+                <button type="button" id="btnSmokeNever" class="seg-btn" onclick="setSmoke('never')">Never (0)</button>
+                <button type="button" id="btnSmokeFormer" class="seg-btn" onclick="setSmoke('former')">Former (+1)</button>
+                <button type="button" id="btnSmokeCurrent" class="seg-btn" onclick="setSmoke('current')">Current (+2)</button>
+              </div>
+              <div class="field-sub">Graded tobacco exposure weight in Bansal model.</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Diabetes Mellitus -->
+            <label id="cardDm" class="check-card" for="chkDm">
+              <div>
+                <div class="check-title">Diabetes Mellitus</div>
+                <div class="check-desc">Type 1 or Type 2 diabetes (+1 pt)</div>
+              </div>
+              <div class="check-right">
+                <span id="badgeDmB" class="pt-badge pt-bansal pt-inactive">+0</span>
+                <input type="checkbox" id="chkDm" class="check-input" onchange="recalculate()" />
+              </div>
+            </label>
+
+            <!-- History of Stroke -->
+            <label id="cardStroke" class="check-card" for="chkStroke">
+              <div>
+                <div class="check-title">History of Stroke</div>
+                <div class="check-desc">Prior ischemic or hemorrhagic CVA (+1 pt)</div>
+              </div>
+              <div class="check-right">
+                <span id="badgeStrokeB" class="pt-badge pt-bansal pt-inactive">+0</span>
+                <input type="checkbox" id="chkStroke" class="check-input" onchange="recalculate()" />
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD 3: REIN-Specific Predictors -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-header-left">
+            <span class="step-badge">3</span>
+            <h2 class="card-title">REIN-Specific Predictors (3- &amp; 6-Mo Post-Dialysis)</h2>
+          </div>
+          <span class="card-meta">Couchoud et al., NDT 2009 / ERBP</span>
+        </div>
+
+        <div class="card-body">
+          <!-- Mobility / Functional Status -->
+          <div class="field-box">
+            <div class="field-header">
+              <span class="field-label">Mobility &amp; Functional Status</span>
+              <span id="badgeMobR" class="pt-badge pt-rein">R: +0</span>
+            </div>
+            <div class="seg-group-3">
+              <button type="button" id="btnMobIndep" class="seg-btn" onclick="setMobility('independent')">Walks Independently (0)</button>
+              <button type="button" id="btnMobAssist" class="seg-btn" onclick="setMobility('assistance')">Needs Transfer Help (+4)</button>
+              <button type="button" id="btnMobDep" class="seg-btn" onclick="setMobility('dependent')">Totally Dependent (+9)</button>
+            </div>
+            <div class="field-sub">Single strongest prognostic indicator in the REIN dialysis survival score.</div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Peripheral Vascular Disease Stage III-IV -->
+            <label id="cardPvd" class="check-card" for="chkPvd">
+              <div>
+                <div class="check-title">Peripheral Vascular Disease (Stage III&ndash;IV)</div>
+                <div class="check-desc">Rest pain, ischemic ulcers, or gangrene (+1 pt)</div>
+              </div>
+              <div class="check-right">
+                <span id="badgePvdR" class="pt-badge pt-rein pt-inactive">+0</span>
+                <input type="checkbox" id="chkPvd" class="check-input" onchange="recalculate()" />
+              </div>
+            </label>
+
+            <!-- Cardiac Arrhythmia -->
+            <label id="cardArr" class="check-card" for="chkArr">
+              <div>
+                <div class="check-title">Cardiac Arrhythmia</div>
+                <div class="check-desc">Atrial fibrillation, flutter, or rhythm disorder (+1 pt)</div>
+              </div>
+              <div class="check-right">
+                <span id="badgeArrR" class="pt-badge pt-rein pt-inactive">+0</span>
+                <input type="checkbox" id="chkArr" class="check-input" onchange="recalculate()" />
+              </div>
+            </label>
+
+            <!-- Active Cancer -->
+            <label id="cardCancer" class="check-card" for="chkCancer">
+              <div>
+                <div class="check-title">Active Malignancy</div>
+                <div class="check-desc">Active cancer or ongoing oncology therapy (+2 pts)</div>
+              </div>
+              <div class="check-right">
+                <span id="badgeCancerR" class="pt-badge pt-rein pt-inactive">+0</span>
+                <input type="checkbox" id="chkCancer" class="check-input" onchange="recalculate()" />
+              </div>
+            </label>
+
+            <!-- Severe Behavioral Disorder / Dementia -->
+            <label id="cardDem" class="check-card" for="chkDem">
+              <div>
+                <div class="check-title">Severe Behavioral Disorder / Dementia</div>
+                <div class="check-desc">Major neurocognitive or psychiatric impairment (+2 pts)</div>
+              </div>
+              <div class="check-right">
+                <span id="badgeDemR" class="pt-badge pt-rein pt-inactive">+0</span>
+                <input type="checkbox" id="chkDem" class="check-input" onchange="recalculate()" />
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Validation Evidence, Clinical Decision Support Notice & Copyright Footer -->
+  <footer class="app-footer">
+    <div class="footer-card">
+      <div class="footer-evidence">
+        <div class="footer-evidence-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#312e81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <h2 class="footer-evidence-title">Validation Evidence &amp; Clinical Guidelines</h2>
+        </div>
+
+        <div class="evidence-grid">
+          <div class="evidence-item">
+            <span class="evidence-badge">Bansal Score (5-Year Pre-ESKD Mortality)</span>
+            <p class="evidence-text">
+              Bansal N, Katz R, De Boer IH, et al. Development and validation of a model to predict 5-year risk of death without ESRD among older adults with CKD. <em>Clin J Am Soc Nephrol</em>. 2015;10(3):363&ndash;371. (Derived in the Cardiovascular Health Study [CHS, n=828] and externally validated in the Health, Aging, and Body Composition [Health ABC, n=789] cohort).
+            </p>
+          </div>
+
+          <div class="evidence-item ev-rein">
+            <span class="evidence-badge">REIN &amp; Updated REIN Scores (3- &amp; 6-Mo Post-RRT)</span>
+            <p class="evidence-text">
+              Couchoud C, Labeeuw M, Moranne O, et al. A clinical score to predict 6-month prognosis in elderly patients starting dialysis for end-stage renal disease. <em>Nephrol Dial Transplant</em>. 2009;24(5):1553&ndash;1561 (French REIN Registry, n=4,142); and Couchoud CG, Beuscart JB, Aldigier JC, Brunet PJ, Moranne OP; REIN Registry. Development of a risk stratification algorithm to improve patient-centered care and decision making for incident elderly patients with end-stage renal disease. <em>Kidney Int</em>. 2015;88(5):1178&ndash;1186 (Updated REIN 3-month mortality algorithm, n=24,348).
+            </p>
+          </div>
+
+          <div class="evidence-item ev-erbp">
+            <span class="evidence-badge">ERBP Guideline &amp; External Validations</span>
+            <p class="evidence-text">
+              Farrington K, Covic A, Aucella F, et al. Clinical Practice Guideline on management of older patients with chronic kidney disease stage 3b or higher (eGFR &lt;45 mL/min/1.73 m&sup2;). <em>Nephrol Dial Transplant</em>. 2016;31(suppl 2):ii1&ndash;ii66; supported by comparative validation cohorts including Ramspek CL et al. (<em>Kidney Int</em>. 2019;96(3):728&ndash;737) and Mayo Clinic Dialysis Services external validation (<em>PLoS One</em>. 2021;16(1):e0244081).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer-wrap">
+        <p class="disclaimer-text">
+          <strong>CLINICAL DECISION SUPPORT NOTICE:</strong> This professional tool estimates competing pre-ESKD and early post-dialysis mortality risk based on European Renal Best Practice (ERBP) Guidelines using the Bansal (MREK) and Updated REIN risk equations. Calculations are for informational purposes only and must be verified by a clinician. Generated clinical notes and risk interpretations are supportive materials for shared decision-making and should not replace professional medical judgment or be the sole basis for withholding or initiating renal replacement therapy.
+        </p>
+        <p class="copyright-line">&copy; 2026 William Jarad Raney, MD. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Offscreen textarea for reliable clipboard copy in sandboxed browsers -->
+  <textarea id="clipboardBuffer" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      age: 76,
+      sex: 'female',           // 'female' | 'male'
+      egfr: 24,                // mL/min/1.73m2
+      uacr: 140,               // mg/g
+      albumin: 3.6,            // numeric in current unit
+      albuminUnit: 'g/dL',     // 'g/dL' | 'g/L'
+      chf: 'none',             // 'none' | 'nyha12' | 'nyha34'
+      race: 'nonblack',        // 'black' | 'nonblack'
+      smoke: 'never',          // 'never' | 'former' | 'current'
+      dm: false,
+      stroke: false,
+      mobility: 'independent', // 'independent' | 'assistance' | 'dependent'
+      pvd: false,
+      arrhythmia: false,
+      cancer: false,
+      dementia: false
+    };
+
+    // Validated Bansal 5-Year Pre-ESKD Mortality Probability Lookup (0 to 15 pts)
+    const BANSAL_RISK_MAP = [
+      '3.8%',   // 0
+      '5.5%',   // 1
+      '8.0%',   // 2
+      '11.5%',  // 3
+      '16.4%',  // 4
+      '23.1%',  // 5
+      '31.9%',  // 6
+      '43.0%',  // 7
+      '55.9%',  // 8
+      '69.6%',  // 9
+      '82.1%',  // 10
+      '91.5%',  // 11
+      '>96%',   // 12
+      '>96%',   // 13
+      '>96%',   // 14
+      '>96%'    // 15
+    ];
+
+    let currentEhrNote = '';
+
+    // =========================================================================
+    // INPUT CONTROLS & PRESETS
+    // =========================================================================
+    function handleAgeChange(source) {
+      const numEl = document.getElementById('ageInput');
+      const sliderEl = document.getElementById('ageSlider');
+      let val = parseInt(source === 'input' ? numEl.value : sliderEl.value, 10);
+      if (isNaN(val)) val = 65;
+      val = Math.max(65, Math.min(105, val));
+      state.age = val;
+      if (source === 'slider') numEl.value = val;
+      if (source === 'input') sliderEl.value = val;
+      recalculate();
+    }
+
+    function setSex(sex) {
+      state.sex = sex;
+      setSegActive('btnSexFemale', sex === 'female', 'active-cobalt');
+      setSegActive('btnSexMale', sex === 'male', 'active-cobalt');
+      recalculate();
+    }
+
+    function setChf(level) {
+      state.chf = level;
+      setSegActive('btnChfNone', level === 'none', 'active-cobalt');
+      setSegActive('btnChf12', level === 'nyha12', 'active-amber');
+      setSegActive('btnChf34', level === 'nyha34', 'active-crimson');
+      recalculate();
+    }
+
+    function setRace(race) {
+      state.race = race;
+      setSegActive('btnRaceBlack', race === 'black', 'active-cobalt');
+      setSegActive('btnRaceNonBlack', race === 'nonblack', 'active-cobalt');
+      recalculate();
+    }
+
+    function setSmoke(smoke) {
+      state.smoke = smoke;
+      setSegActive('btnSmokeNever', smoke === 'never', 'active-cobalt');
+      setSegActive('btnSmokeFormer', smoke === 'former', 'active-amber');
+      setSegActive('btnSmokeCurrent', smoke === 'current', 'active-crimson');
+      recalculate();
+    }
+
+    function setMobility(mob) {
+      state.mobility = mob;
+      setSegActive('btnMobIndep', mob === 'independent', 'active-cobalt');
+      setSegActive('btnMobAssist', mob === 'assistance', 'active-amber');
+      setSegActive('btnMobDep', mob === 'dependent', 'active-crimson');
+      recalculate();
+    }
+
+    function setSegActive(btnId, active, activeClass) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.className = active ? `seg-btn ${activeClass}` : 'seg-btn';
+    }
+
+    function toggleAlbuminUnit() {
+      const input = document.getElementById('albuminInput');
+      let val = parseFloat(input.value);
+      if (isNaN(val) || val <= 0) val = state.albuminUnit === 'g/dL' ? 3.5 : 35;
+
+      if (state.albuminUnit === 'g/dL') {
+        state.albuminUnit = 'g/L';
+        input.value = Math.round(val * 10);
+        input.step = '1';
+      } else {
+        state.albuminUnit = 'g/dL';
+        input.value = (val / 10).toFixed(1);
+        input.step = '0.1';
+      }
+      document.getElementById('albUnitBtn').textContent = state.albuminUnit;
+      recalculate();
+    }
+
+    function applyPreset(preset) {
+      if (preset === 'robust') {
+        Object.assign(state, {
+          age: 72, sex: 'female', egfr: 22, uacr: 310,
+          albumin: 4.1, albuminUnit: 'g/dL', chf: 'none',
+          race: 'black', smoke: 'never', dm: false, stroke: false,
+          mobility: 'independent', pvd: false, arrhythmia: false, cancer: false, dementia: false
+        });
+      } else if (preset === 'comorbid') {
+        Object.assign(state, {
+          age: 79, sex: 'male', egfr: 24, uacr: 180,
+          albumin: 3.2, albuminUnit: 'g/dL', chf: 'nyha12',
+          race: 'nonblack', smoke: 'former', dm: true, stroke: true,
+          mobility: 'independent', pvd: true, arrhythmia: true, cancer: false, dementia: false
+        });
+      } else if (preset === 'frail') {
+        Object.assign(state, {
+          age: 87, sex: 'male', egfr: 11, uacr: 520,
+          albumin: 2.6, albuminUnit: 'g/dL', chf: 'nyha34',
+          race: 'nonblack', smoke: 'never', dm: true, stroke: false,
+          mobility: 'assistance', pvd: true, arrhythmia: true, cancer: false, dementia: true
+        });
+      }
+      syncDomFromState();
+      recalculate();
+    }
+
+    function resetDefaults() {
+      Object.assign(state, {
+        age: 76, sex: 'female', egfr: 24, uacr: 140,
+        albumin: 3.6, albuminUnit: 'g/dL', chf: 'none',
+        race: 'nonblack', smoke: 'never', dm: false, stroke: false,
+        mobility: 'independent', pvd: false, arrhythmia: false, cancer: false, dementia: false
+      });
+      syncDomFromState();
+      recalculate();
+    }
+
+    function syncDomFromState() {
+      document.getElementById('ageInput').value = state.age;
+      document.getElementById('ageSlider').value = state.age;
+      document.getElementById('egfrInput').value = state.egfr;
+      document.getElementById('uacrInput').value = state.uacr;
+      document.getElementById('albuminInput').value = state.albumin;
+      document.getElementById('albUnitBtn').textContent = state.albuminUnit;
+      document.getElementById('albuminInput').step = state.albuminUnit === 'g/dL' ? '0.1' : '1';
+
+      document.getElementById('chkDm').checked = state.dm;
+      document.getElementById('chkStroke').checked = state.stroke;
+      document.getElementById('chkPvd').checked = state.pvd;
+      document.getElementById('chkArr').checked = state.arrhythmia;
+      document.getElementById('chkCancer').checked = state.cancer;
+      document.getElementById('chkDem').checked = state.dementia;
+
+      setSegActive('btnSexFemale', state.sex === 'female', 'active-cobalt');
+      setSegActive('btnSexMale', state.sex === 'male', 'active-cobalt');
+      setSegActive('btnChfNone', state.chf === 'none', 'active-cobalt');
+      setSegActive('btnChf12', state.chf === 'nyha12', 'active-amber');
+      setSegActive('btnChf34', state.chf === 'nyha34', 'active-crimson');
+      setSegActive('btnRaceBlack', state.race === 'black', 'active-cobalt');
+      setSegActive('btnRaceNonBlack', state.race === 'nonblack', 'active-cobalt');
+      setSegActive('btnSmokeNever', state.smoke === 'never', 'active-cobalt');
+      setSegActive('btnSmokeFormer', state.smoke === 'former', 'active-amber');
+      setSegActive('btnSmokeCurrent', state.smoke === 'current', 'active-crimson');
+      setSegActive('btnMobIndep', state.mobility === 'independent', 'active-cobalt');
+      setSegActive('btnMobAssist', state.mobility === 'assistance', 'active-amber');
+      setSegActive('btnMobDep', state.mobility === 'dependent', 'active-crimson');
+    }
+
+    // =========================================================================
+    // SCORING & CLINICAL INTERPRETATION ENGINE
+    // =========================================================================
+    function recalculate() {
+      // Read numeric & checkbox inputs
+      const rawAge = parseInt(document.getElementById('ageInput').value, 10);
+      state.age = isNaN(rawAge) ? 76 : Math.max(65, Math.min(105, rawAge));
+
+      const rawEgfr = parseFloat(document.getElementById('egfrInput').value);
+      state.egfr = isNaN(rawEgfr) ? 24 : Math.max(1, rawEgfr);
+
+      const rawUacr = parseFloat(document.getElementById('uacrInput').value);
+      state.uacr = isNaN(rawUacr) ? 0 : Math.max(0, rawUacr);
+
+      const rawAlb = parseFloat(document.getElementById('albuminInput').value);
+      state.albumin = isNaN(rawAlb) ? (state.albuminUnit === 'g/dL' ? 3.6 : 36) : Math.max(0.1, rawAlb);
+      const albGdL = state.albuminUnit === 'g/dL' ? state.albumin : state.albumin / 10.0;
+
+      state.dm = document.getElementById('chkDm').checked;
+      state.stroke = document.getElementById('chkStroke').checked;
+      state.pvd = document.getElementById('chkPvd').checked;
+      state.arrhythmia = document.getElementById('chkArr').checked;
+      state.cancer = document.getElementById('chkCancer').checked;
+      state.dementia = document.getElementById('chkDem').checked;
+
+      // Toggle checked card visual highlight
+      toggleCheckCardStyle('cardDm', state.dm);
+      toggleCheckCardStyle('cardStroke', state.stroke);
+      toggleCheckCardStyle('cardPvd', state.pvd);
+      toggleCheckCardStyle('cardArr', state.arrhythmia);
+      toggleCheckCardStyle('cardCancer', state.cancer);
+      toggleCheckCardStyle('cardDem', state.dementia);
+
+      // Helper captions
+      updateFieldHelpers(albGdL);
+
+      // -----------------------------------------------------------------------
+      // 1. BANSAL SCORE (Max 15 pts)
+      // -----------------------------------------------------------------------
+      let bAge = 0;
+      if (state.age >= 85) bAge = 4;
+      else if (state.age >= 80) bAge = 3;
+      else if (state.age >= 75) bAge = 2;
+      else if (state.age >= 70) bAge = 1;
+
+      const bSex = state.sex === 'male' ? 1 : 0;
+      const bRace = state.race === 'nonblack' ? 1 : 0;
+      const bEgfr = state.egfr < 30 ? 2 : (state.egfr < 45 ? 1 : 0);
+      const bUacr = state.uacr > 30 ? 2 : 0;
+      const bSmoke = state.smoke === 'current' ? 2 : (state.smoke === 'former' ? 1 : 0);
+      const bDm = state.dm ? 1 : 0;
+      const bChf = state.chf !== 'none' ? 1 : 0;
+      const bStroke = state.stroke ? 1 : 0;
+
+      const bansalTotal = bAge + bSex + bRace + bEgfr + bUacr + bSmoke + bDm + bChf + bStroke;
+      const bansalPct = BANSAL_RISK_MAP[Math.min(15, bansalTotal)];
+      const bansalHigh = bansalTotal >= 7; // >=7 pts: High Competing Mortality Risk
+
+      // -----------------------------------------------------------------------
+      // 2. REIN SCORE (Max 28 pts)
+      // -----------------------------------------------------------------------
+      const rSex = state.sex === 'male' ? 1 : 0;
+      const rAge = state.age >= 90 ? 3 : (state.age >= 85 ? 2 : 0);
+      const rChf = state.chf === 'nyha34' ? 4 : (state.chf === 'nyha12' ? 2 : 0);
+      const rPvd = state.pvd ? 1 : 0;
+      const rArr = state.arrhythmia ? 1 : 0;
+      const rCancer = state.cancer ? 2 : 0;
+      const rDem = state.dementia ? 2 : 0;
+      const rMob = state.mobility === 'dependent' ? 9 : (state.mobility === 'assistance' ? 4 : 0);
+
+      let rAlb = 0;
+      if (albGdL < 2.5) rAlb = 5;
+      else if (albGdL < 3.0) rAlb = 3;
+      else if (albGdL < 3.5) rAlb = 2;
+
+      const reinTotal = rSex + rAge + rChf + rPvd + rArr + rCancer + rDem + rMob + rAlb;
+
+      let reinTier = 'low'; // 'low' (<=11), 'mod' (12-16), 'high' (>=17)
+      let reinRiskText = '~8–12% / ~14–18%';
+      if (reinTotal >= 17) {
+        reinTier = 'high';
+        reinRiskText = '>40% / >50%';
+      } else if (reinTotal >= 12) {
+        reinTier = 'mod';
+        reinRiskText = '~22–28% / ~32–38%';
+      }
+
+      // Update inline point badges
+      updateBadge('badgeAgeB', `B: +${bAge}`, bAge > 0);
+      updateBadge('badgeAgeR', `R: +${rAge}`, rAge > 0);
+      updateBadge('badgeSexB', `B: +${bSex}`, bSex > 0);
+      updateBadge('badgeSexR', `R: +${rSex}`, rSex > 0);
+      updateBadge('badgeEgfrB', `B: +${bEgfr}`, bEgfr > 0);
+      updateBadge('badgeUacrB', `B: +${bUacr}`, bUacr > 0);
+      updateBadge('badgeAlbR', `R: +${rAlb}`, rAlb > 0);
+      updateBadge('badgeChfB', `B: +${bChf}`, bChf > 0);
+      updateBadge('badgeChfR', `R: +${rChf}`, rChf > 0);
+      updateBadge('badgeRaceB', `B: +${bRace}`, bRace > 0);
+      updateBadge('badgeSmokeB', `B: +${bSmoke}`, bSmoke > 0);
+      updateBadge('badgeDmB', `+${bDm}`, bDm > 0);
+      updateBadge('badgeStrokeB', `+${bStroke}`, bStroke > 0);
+      updateBadge('badgeMobR', `R: +${rMob}`, rMob > 0);
+      updateBadge('badgePvdR', `+${rPvd}`, rPvd > 0);
+      updateBadge('badgeArrR', `+${rArr}`, rArr > 0);
+      updateBadge('badgeCancerR', `+${rCancer}`, rCancer > 0);
+      updateBadge('badgeDemR', `+${rDem}`, rDem > 0);
+
+      // Update Gauges
+      renderGauges({ bansalTotal, bansalPct, bansalHigh, reinTotal, reinRiskText, reinTier });
+
+      // Update Clinical Interpretation
+      renderInterpretation({
+        bansalTotal, bansalPct, bansalHigh,
+        reinTotal, reinRiskText, reinTier,
+        albGdL,
+        pts: { bAge, bSex, bRace, bEgfr, bUacr, bSmoke, bDm, bChf, bStroke, rSex, rAge, rChf, rPvd, rArr, rCancer, rDem, rMob, rAlb }
+      });
+
+      // Update Breakdown Table
+      renderBreakdownTable({
+        bAge, bSex, bRace, bEgfr, bUacr, bSmoke, bDm, bChf, bStroke, bansalTotal,
+        rSex, rAge, rChf, rPvd, rArr, rCancer, rDem, rMob, rAlb, reinTotal
+      });
+    }
+
+    function toggleCheckCardStyle(id, checked) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (checked) el.classList.add('checked');
+      else el.classList.remove('checked');
+    }
+
+    function updateBadge(id, text, isActive) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      if (isActive) el.classList.remove('pt-inactive');
+      else el.classList.add('pt-inactive');
+    }
+
+    function updateFieldHelpers(albGdL) {
+      const ageEl = document.getElementById('ageHelper');
+      ageEl.textContent = state.age < 75
+        ? 'Validated in Bansal (≥65 yrs); REIN adds points starting at ≥85 yrs.'
+        : 'Within validated older adult range for both Bansal & REIN.';
+
+      const egfrEl = document.getElementById('egfrHelper');
+      if (state.egfr >= 60) egfrEl.textContent = 'CKD Stage 1–2 (≥60)';
+      else if (state.egfr >= 45) egfrEl.textContent = 'CKD Stage 3a (45–59)';
+      else if (state.egfr >= 30) egfrEl.textContent = 'CKD Stage 3b (30–44)';
+      else if (state.egfr >= 15) egfrEl.textContent = 'CKD Stage 4 (15–29)';
+      else egfrEl.textContent = 'CKD Stage 5 / ESKD (<15)';
+
+      const uacrEl = document.getElementById('uacrHelper');
+      uacrEl.textContent = state.uacr > 30
+        ? 'Albuminuria >30 mg/g (+2 pts in Bansal)'
+        : 'Normoalbuminuria ≤30 mg/g (0 pts)';
+
+      const albEl = document.getElementById('albHelper');
+      const equiv = state.albuminUnit === 'g/dL'
+        ? `${Math.round(albGdL * 10)} g/L`
+        : `${albGdL.toFixed(1)} g/dL`;
+      albEl.textContent = `= ${equiv} (${albGdL >= 3.5 ? 'Normal ≥3.5' : 'Hypoalbuminemia'})`;
+    }
+
+    function renderGauges({ bansalTotal, bansalPct, bansalHigh, reinTotal, reinRiskText, reinTier }) {
+      // Bansal Gauge
+      document.getElementById('bansalScoreVal').textContent = bansalTotal;
+      document.getElementById('bansalRiskVal').textContent = bansalPct;
+      const bCard = document.getElementById('bansalGaugeCard');
+      const bPill = document.getElementById('bansalTierPill');
+      const bFill = document.getElementById('bansalMeterFill');
+
+      bFill.style.width = `${Math.max(8, Math.min(100, Math.round((bansalTotal / 15) * 100)))}%`;
+      if (bansalHigh) {
+        bPill.textContent = 'High Risk (≥7)';
+        bPill.className = 'tier-pill tier-high';
+        bFill.style.backgroundColor = 'var(--crimson-solid)';
+        bCard.style.borderColor = 'var(--crimson-border)';
+      } else if (bansalTotal >= 5) {
+        bPill.textContent = 'Intermediate (5–6)';
+        bPill.className = 'tier-pill tier-mod';
+        bFill.style.backgroundColor = 'var(--amber-solid)';
+        bCard.style.borderColor = 'var(--amber-border)';
+      } else {
+        bPill.textContent = 'Lower Risk (<7)';
+        bPill.className = 'tier-pill tier-low';
+        bFill.style.backgroundColor = 'var(--emerald-solid)';
+        bCard.style.borderColor = 'var(--emerald-border)';
+      }
+
+      // REIN Gauge
+      document.getElementById('reinScoreVal').textContent = reinTotal;
+      document.getElementById('reinRiskVal').textContent = reinRiskText;
+      const rCard = document.getElementById('reinGaugeCard');
+      const rPill = document.getElementById('reinTierPill');
+      const rFill = document.getElementById('reinMeterFill');
+
+      rFill.style.width = `${Math.max(8, Math.min(100, Math.round((reinTotal / 28) * 100)))}%`;
+      if (reinTier === 'high') {
+        rPill.textContent = 'High Risk (≥17)';
+        rPill.className = 'tier-pill tier-high';
+        rFill.style.backgroundColor = 'var(--crimson-solid)';
+        rCard.style.borderColor = 'var(--crimson-border)';
+      } else if (reinTier === 'mod') {
+        rPill.textContent = 'Moderate (12–16)';
+        rPill.className = 'tier-pill tier-mod';
+        rFill.style.backgroundColor = 'var(--amber-solid)';
+        rCard.style.borderColor = 'var(--amber-border)';
+      } else {
+        rPill.textContent = 'Low Risk (≤11)';
+        rPill.className = 'tier-pill tier-low';
+        rFill.style.backgroundColor = 'var(--emerald-solid)';
+        rCard.style.borderColor = 'var(--emerald-border)';
+      }
+    }
+
+    function renderInterpretation({ bansalTotal, bansalPct, bansalHigh, reinTotal, reinRiskText, reinTier, albGdL, pts }) {
+      const callout = document.getElementById('headlineCallout');
+      const titleEl = document.getElementById('headlineTitle');
+      const descEl = document.getElementById('headlineDesc');
+      const statusBadge = document.getElementById('overallStatusBadge');
+
+      const preEskdEl = document.getElementById('pillarPreEskd');
+      const dialysisEl = document.getElementById('pillarDialysis');
+      const actionsEl = document.getElementById('pillarActions');
+
+      // 1. Overall ERBP Clinical Trajectory
+      if (!bansalHigh && reinTier === 'low') {
+        callout.className = 'headline-callout callout-low';
+        statusBadge.textContent = 'Low Competing Risk';
+        statusBadge.style.background = 'rgba(5, 150, 105, 0.25)';
+        titleEl.textContent = 'Favorable Survival Outlook — Standard RRT Planning Indicated';
+        descEl.textContent = `Lower 5-year pre-ESKD death risk (${bansalPct}, Bansal ${bansalTotal}/15) and low early post-dialysis mortality (${reinRiskText}, REIN ${reinTotal}/28). Patient is likely to survive to ESKD if kidney function declines rapidly and tolerate dialysis initiation well.`;
+      } else if (reinTier === 'high') {
+        callout.className = 'headline-callout callout-high';
+        statusBadge.textContent = 'High RRT Mortality';
+        statusBadge.style.background = 'rgba(190, 18, 60, 0.35)';
+        titleEl.textContent = 'High Short-Term Post-Dialysis Mortality — Strongly Favor CKM';
+        descEl.textContent = `REIN score of ${reinTotal}/28 (≥17) predicts >40% mortality at 3 months and >50% at 6 months after starting dialysis, paired with a ${bansalPct} 5-year pre-ESKD mortality risk (Bansal ${bansalTotal}/15). Dialysis initiation carries heavy early mortality and functional decline.`;
+      } else if (bansalHigh && reinTier === 'low') {
+        callout.className = 'headline-callout callout-mod';
+        statusBadge.textContent = 'High Pre-ESKD Risk';
+        statusBadge.style.background = 'rgba(217, 119, 6, 0.3)';
+        titleEl.textContent = 'High Competing Pre-ESKD Mortality, Preserved Short-Term Dialysis Tolerance';
+        descEl.textContent = `Bansal score of ${bansalTotal}/15 (≥7) indicates high 5-year risk of death prior to ESKD (${bansalPct}) from cardiovascular/comorbid burden, whereas REIN score (${reinTotal}/28) suggests reasonable functional reserve if the patient survives to stage 5.`;
+      } else if (bansalHigh && reinTier === 'mod') {
+        callout.className = 'headline-callout callout-high';
+        statusBadge.textContent = 'Elevated Dual Risk';
+        statusBadge.style.background = 'rgba(190, 18, 60, 0.3)';
+        titleEl.textContent = 'High Competing Mortality & Moderate Post-Dialysis Risk — Frame CKM Early';
+        descEl.textContent = `High 5-year pre-ESKD death risk (${bansalPct}, Bansal ${bansalTotal}/15) combined with moderate early post-RRT mortality (${reinRiskText}, REIN ${reinTotal}/28). Patient faces substantial risk of dying from non-renal comorbidities before needing dialysis or experiencing early RRT morbidity.`;
+      } else {
+        callout.className = 'headline-callout callout-mod';
+        statusBadge.textContent = 'Moderate Risk';
+        statusBadge.style.background = 'rgba(217, 119, 6, 0.28)';
+        titleEl.textContent = 'Intermediate Competing Risk — Weigh Directly Against Your KFRE Score';
+        descEl.textContent = `Moderate mortality profile (Bansal ${bansalTotal}/15 [${bansalPct} 5-yr pre-ESKD]; REIN ${reinTotal}/28 [${reinRiskText} 3–6 mo post-RRT]). Decisions around access creation vs. conservative care depend on KFRE progression velocity and frailty.`;
+      }
+
+      // 2. Pre-ESKD Planning (Bansal vs KFRE)
+      if (!bansalHigh) {
+        preEskdEl.textContent = `5-year pre-ESKD mortality risk is ${bansalPct} (<7 pts). Compare directly with your 5-year KFRE result: if 5-year KFRE exceeds ${bansalPct} (especially if >20–40%), kidney failure is more likely than pre-ESKD death—supporting timely modality education and AVF/PD access preparation.`;
+      } else {
+        preEskdEl.textContent = `5-year pre-ESKD mortality risk is elevated at ${bansalPct} (≥7 pts). Per ERBP guidance, unless your 2-year KFRE indicates imminent ESKD (>40–50%), the patient is more likely to die from comorbidities before requiring dialysis—prioritize advance care planning and avoid premature AVF surgery.`;
+      }
+
+      // 3. Dialysis Initiation vs CKM (REIN)
+      if (reinTier === 'low') {
+        dialysisEl.textContent = `REIN score (${reinTotal}/28, ≤11) places the patient in the low short-term dialysis mortality tier (${reinRiskText} at 3–6 months). If ESKD is reached and aligns with patient goals, standard RRT initiation is supported.`;
+      } else if (reinTier === 'mod') {
+        dialysisEl.textContent = `REIN score (${reinTotal}/28, 12–16) indicates moderate early mortality (${reinRiskText} within 3–6 months of RRT start). Conduct structured shared decision-making weighing Comprehensive Conservative Management (CKM) against a time-limited trial of dialysis.`;
+      } else {
+        dialysisEl.textContent = `REIN score (${reinTotal}/28, ≥17) identifies high early mortality (>40% at 3 months; >50% at 6 months) after starting dialysis. ERBP guidelines strongly favor Comprehensive Conservative Management (CKM) focused on symptom control and quality of life.`;
+      }
+
+      // 4. Concrete Action Plan
+      if (reinTier === 'high') {
+        actionsEl.textContent = `Initiate goals-of-care discussion documenting preferences for CKM vs. RRT; defer preemptive AV fistula placement; optimize nutritional support (albumin ${albGdL.toFixed(1)} g/dL) and multidisciplinary palliative nephrology care.`;
+      } else if (bansalHigh) {
+        actionsEl.textContent = `Complete formal frailty screening (Clinical Frailty Scale) and advance directives; optimize cardiovascular comorbidities; hold vascular access referral unless 2-year KFRE shows rapid progression.`;
+      } else if (reinTier === 'mod') {
+        actionsEl.textContent = `Assess Clinical Frailty Scale, review 2-year and 5-year KFRE trajectories, and schedule dedicated kidney options counseling with family/caregivers.`;
+      } else {
+        actionsEl.textContent = `Proceed with standard CKD stage 4/5 pathway: use KFRE to time AVF/AVG or PD catheter referral, preserve upper-extremity veins, and document routine advance directives.`;
+      }
+
+      // Active Risk Drivers
+      const drivers = [];
+      if (pts.rMob === 9) drivers.push({ label: 'Totally Dependent Mobility (REIN +9)', severe: true });
+      else if (pts.rMob === 4) drivers.push({ label: 'Needs Transfer Assistance (REIN +4)', severe: true });
+
+      if (pts.rAlb >= 3) drivers.push({ label: `Severe Hypoalbuminemia ${albGdL.toFixed(1)} g/dL (REIN +${pts.rAlb})`, severe: true });
+      else if (pts.rAlb === 2) drivers.push({ label: `Low Albumin ${albGdL.toFixed(1)} g/dL (REIN +2)`, severe: false });
+
+      if (pts.rChf === 4) drivers.push({ label: 'NYHA III–IV CHF (B +1, R +4)', severe: true });
+      else if (pts.rChf === 2) drivers.push({ label: 'NYHA I–II CHF (B +1, R +2)', severe: false });
+
+      if (pts.bAge >= 3) drivers.push({ label: `Age ${state.age} yrs (B +${pts.bAge}${pts.rAge > 0 ? `, R +${pts.rAge}` : ''})`, severe: pts.bAge === 4 });
+      if (pts.bEgfr === 2) drivers.push({ label: `eGFR ${state.egfr} mL/min (B +2)`, severe: false });
+      if (pts.bUacr === 2) drivers.push({ label: `UACR ${state.uacr} mg/g (B +2)`, severe: false });
+      if (pts.rCancer > 0) drivers.push({ label: 'Active Cancer (REIN +2)', severe: true });
+      if (pts.rDem > 0) drivers.push({ label: 'Dementia / Behavioral Disorder (REIN +2)', severe: true });
+      if (pts.bSmoke === 2) drivers.push({ label: 'Current Smoker (Bansal +2)', severe: false });
+      else if (pts.bSmoke === 1) drivers.push({ label: 'Former Smoker (Bansal +1)', severe: false });
+      if (pts.bDm > 0) drivers.push({ label: 'Diabetes Mellitus (Bansal +1)', severe: false });
+      if (pts.bStroke > 0) drivers.push({ label: 'History of Stroke (Bansal +1)', severe: false });
+      if (pts.rPvd > 0) drivers.push({ label: 'Severe PVD Stage III–IV (REIN +1)', severe: false });
+      if (pts.rArr > 0) drivers.push({ label: 'Cardiac Arrhythmia (REIN +1)', severe: false });
+
+      const dContainer = document.getElementById('driversContainer');
+      if (drivers.length === 0) {
+        dContainer.innerHTML = '<span class="driver-chip">No major comorbidity or functional risk drivers active</span>';
+      } else {
+        dContainer.innerHTML = drivers.map(d =>
+          `<span class="driver-chip ${d.severe ? 'driver-severe' : ''}">${d.label}</span>`
+        ).join('');
+      }
+
+      // Build formatted Epic EHR note
+      const chfLabel = state.chf === 'none' ? 'None' : (state.chf === 'nyha12' ? 'NYHA Stage I-II' : 'NYHA Stage III-IV');
+      const mobLabel = state.mobility === 'independent' ? 'Walks independently' : (state.mobility === 'assistance' ? 'Needs assistance for transfers' : 'Totally dependent');
+      const smokeLabel = state.smoke === 'never' ? 'Never' : (state.smoke === 'former' ? 'Former' : 'Current');
+      const raceLabel = state.race === 'black' ? 'Black/African American' : 'White/Non-Black';
+
+      currentEhrNote = [
+        `ERBP OLDER ADULT CKD/ESKD MORTALITY RISK ASSESSMENT (BANSAL & REIN):`,
+        `Demographics & Labs: ${state.age}yo ${state.sex === 'male' ? 'Male' : 'Female'} (${raceLabel}) | eGFR: ${state.egfr} mL/min/1.73m² | UACR: ${state.uacr} mg/g | Serum Albumin: ${albGdL.toFixed(1)} g/dL`,
+        `Comorbidities & Function: CHF: ${chfLabel}; Mobility: ${mobLabel}; Smoking: ${smokeLabel}; Diabetes: ${state.dm ? 'Yes' : 'No'}; Prior Stroke: ${state.stroke ? 'Yes' : 'No'}; PVD Stage III-IV: ${state.pvd ? 'Yes' : 'No'}; Arrhythmia: ${state.arrhythmia ? 'Yes' : 'No'}; Active Cancer: ${state.cancer ? 'Yes' : 'No'}; Dementia/Behavioral Disorder: ${state.dementia ? 'Yes' : 'No'}.`,
+        `- Bansal Score (5-Yr Pre-ESKD Mortality): ${bansalTotal}/15 pts -> ${bansalPct} predicted 5-year risk of death without ESKD (${bansalHigh ? 'HIGH' : 'LOWER'} competing mortality risk).`,
+        `- REIN Score (Short-Term Post-Dialysis Mortality): ${reinTotal}/28 pts -> ${reinRiskText} predicted 3-month / 6-month mortality after RRT initiation (${reinTier.toUpperCase()} risk).`,
+        `Clinical Synthesis: ${titleEl.textContent}. ${actionsEl.textContent}`
+      ].join('\n');
+    }
+
+    function renderBreakdownTable(p) {
+      const rows = [
+        { label: 'Age', b: p.bAge, r: p.rAge },
+        { label: 'Biological Sex', b: p.bSex, r: p.rSex },
+        { label: 'eGFR (CKD-EPI)', b: p.bEgfr, r: '—' },
+        { label: 'UACR (>30 mg/g)', b: p.bUacr, r: '—' },
+        { label: 'Serum Albumin', b: '—', r: p.rAlb },
+        { label: 'Congestive Heart Failure', b: p.bChf, r: p.rChf },
+        { label: 'Mobility Status', b: '—', r: p.rMob },
+        { label: 'Race (2015 Bansal Term)', b: p.bRace, r: '—' },
+        { label: 'Smoking Status', b: p.bSmoke, r: '—' },
+        { label: 'Diabetes Mellitus', b: p.bDm, r: '—' },
+        { label: 'History of Stroke', b: p.bStroke, r: '—' },
+        { label: 'PVD Stage III–IV', b: '—', r: p.rPvd },
+        { label: 'Cardiac Arrhythmia', b: '—', r: p.rArr },
+        { label: 'Active Cancer', b: '—', r: p.rCancer },
+        { label: 'Dementia / Behavioral Disorder', b: '—', r: p.rDem }
+      ];
+
+      const tbody = document.getElementById('auditTableBody');
+      const bodyHtml = rows.map(row => `
+        <tr>
+          <td>${row.label}</td>
+          <td class="num">${typeof row.b === 'number' ? `+${row.b}` : row.b}</td>
+          <td class="num">${typeof row.r === 'number' ? `+${row.r}` : row.r}</td>
+        </tr>
+      `).join('');
+
+      tbody.innerHTML = bodyHtml + `
+        <tr class="total-row">
+          <td>TOTAL SCORE</td>
+          <td class="num">${p.bansalTotal} / 15 pts</td>
+          <td class="num">${p.reinTotal} / 28 pts</td>
+        </tr>
+      `;
+    }
+
+    // =========================================================================
+    // CLIPBOARD COPY HANDLER
+    // =========================================================================
+    function copyEhrNote() {
+      const buffer = document.getElementById('clipboardBuffer');
+      buffer.value = currentEhrNote;
+      buffer.classList.remove('sr-only');
+      buffer.select();
+      buffer.setSelectionRange(0, 99999);
+
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      buffer.classList.add('sr-only');
+
+      const btn = document.getElementById('copyEhrBtn');
+      const txt = document.getElementById('copyEhrText');
+      if (ok) {
+        btn.classList.add('copied');
+        txt.textContent = 'Copied EHR Summary Note!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          txt.textContent = 'Copy EHR Note';
+        }, 2200);
+      }
+    }
+
+    // Boot calculator
+    document.addEventListener('DOMContentLoaded', () => {
+      syncDomFromState();
+      recalculate();
+    });
+  </script>
+</body>
+</html>
