@@ -647,54 +647,236 @@
             }
         }
 
-        /* PRINT STYLES */
+        /* PRINT STYLES — SINGLE-PAGE FULL-WIDTH SUMMARY */
         @media print {
-            body {
-                background: white !important;
-                color: black !important;
-                padding: 0 !important;
+            @page {
+                size: letter portrait;
+                margin: 0.4in;
             }
-            .action-bar, .submit-row, .modal-overlay, .ai-assistant-container, .switch-app-btn {
+
+            :root,
+            body.dark-mode {
+                --primary: #3730a3;
+                --primary-light: #eef2ff;
+                --bg-body: #ffffff;
+                --bg-card: #ffffff;
+                --bg-section: #f8fafc;
+                --text-main: #0f172a;
+                --text-muted: #475569;
+                --border: #cbd5e1;
+                --input-bg: #ffffff;
+            }
+
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                min-height: auto !important;
+                line-height: 1.35 !important;
+            }
+
+            .action-bar,
+            .submit-row,
+            .modal-overlay,
+            .ai-assistant-container,
+            .switch-app-btn {
                 display: none !important;
             }
+
             .calculator-container {
                 box-shadow: none !important;
                 border: none !important;
+                border-radius: 0 !important;
                 max-width: 100% !important;
+                width: 100% !important;
             }
+
             .header {
                 border-bottom: 2px solid #0f172a !important;
-                padding: 16px 0 !important;
+                padding: 0 0 10px 0 !important;
+                margin-bottom: 12px !important;
                 background: transparent !important;
             }
+
             .header h1 {
                 color: #0f172a !important;
-                font-size: 1.5rem !important;
+                font-size: 1.35rem !important;
             }
+
+            .header p {
+                font-size: 0.82rem !important;
+                margin-top: 2px !important;
+            }
+
+            .form-body {
+                padding: 0 !important;
+            }
+
+            /* Stack sections full-width so inputs have generous horizontal room */
             .sections-grid {
-                grid-template-columns: repeat(3, 1fr) !important;
-                gap: 12px !important;
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
             }
-            .results-section {
-                display: block !important;
-                border: 1px solid #94a3b8 !important;
-                margin-top: 18px !important;
-                background: #ffffff !important;
+
+            .section-group {
+                padding: 10px 14px !important;
+                border-radius: 10px !important;
+                border: 1px solid #cbd5e1 !important;
+                background: #f8fafc !important;
                 break-inside: avoid;
             }
-            .results-dashboard {
-                grid-template-columns: 1fr !important;
+
+            .section-group:last-child {
+                grid-column: span 1 !important;
             }
+
+            .section-header {
+                font-size: 0.72rem !important;
+                margin-bottom: 8px !important;
+                color: #1e1b4b !important;
+            }
+
+            .section-header svg {
+                width: 14px !important;
+                height: 14px !important;
+            }
+
+            /* Arrange inputs cleanly across each full-width section row */
+            .section-group:nth-child(1) .input-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 10px !important;
+            }
+
+            .section-group:nth-child(2) .input-grid {
+                grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+            }
+
+            .section-group:nth-child(2) .full-width {
+                grid-column: span 1 !important;
+            }
+
+            .section-group:nth-child(3) .input-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 12px !important;
+            }
+
+            .field-label {
+                font-size: 0.7rem !important;
+                margin-bottom: 3px !important;
+                white-space: nowrap !important;
+            }
+
+            .input-container {
+                border: 1px solid #94a3b8 !important;
+                border-radius: 6px !important;
+                background: #ffffff !important;
+                box-shadow: none !important;
+            }
+
+            .input-container input,
+            .input-container select {
+                padding: 5px 7px !important;
+                font-size: 0.85rem !important;
+                font-weight: 700 !important;
+                color: #0f172a !important;
+                appearance: none !important;
+                -webkit-appearance: none !important;
+            }
+
+            .input-suffix,
+            select.unit-select {
+                padding: 0 6px !important;
+                font-size: 0.68rem !important;
+                color: #475569 !important;
+                background: #f1f5f9 !important;
+                appearance: none !important;
+                -webkit-appearance: none !important;
+            }
+
+            .rx-note {
+                padding-top: 6px !important;
+                font-size: 0.68rem !important;
+            }
+
+            /* Results Panel */
+            .results-section {
+                display: block !important;
+                border: 1.5px solid #94a3b8 !important;
+                border-radius: 12px !important;
+                margin-top: 12px !important;
+                padding: 14px !important;
+                background: #ffffff !important;
+                break-inside: avoid;
+                animation: none !important;
+            }
+
+            .results-dashboard {
+                display: block !important;
+            }
+
+            .metrics-panel {
+                border: none !important;
+                padding: 0 !important;
+            }
+
+            .results-header {
+                margin-bottom: 8px !important;
+            }
+
+            .score-value {
+                font-size: 2.35rem !important;
+                color: #1e1b4b !important;
+            }
+
+            .score-label {
+                font-size: 0.72rem !important;
+                margin-top: 4px !important;
+            }
+
+            .target-indicator {
+                margin: 8px 0 12px !important;
+                padding: 7px 12px !important;
+                font-size: 0.76rem !important;
+                border: 1px solid #94a3b8 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+            }
+
             .stat-card {
+                padding: 8px 10px !important;
+                border-radius: 8px !important;
                 border: 1px solid #cbd5e1 !important;
                 background: #f8fafc !important;
             }
-            .target-indicator {
-                border: 1px solid #94a3b8 !important;
+
+            .stat-card span:first-child {
+                font-size: 0.62rem !important;
+                margin-bottom: 2px !important;
             }
+
+            .stat-card span:last-child {
+                font-size: 0.9rem !important;
+                color: #0f172a !important;
+            }
+
             .fine-print {
-                margin-top: 18px !important;
+                margin-top: 10px !important;
+                padding-top: 8px !important;
                 border-top: 1px solid #cbd5e1 !important;
+                font-size: 0.62rem !important;
+                line-height: 1.3 !important;
+            }
+
+            .fine-print p {
+                margin: 2px 0 !important;
             }
         }
     </style>
